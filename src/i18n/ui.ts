@@ -470,6 +470,8 @@ const AFFILIATION_KO: Record<string, string> = {
   'Department of Psychology, SNU': '서울대학교 심리학과',
   'Department of Psychology, Seoul National University': '서울대학교 심리학과',
   'Graduate School of AI, SNU': '서울대학교 AI대학원',
+  'Department of Artificial Intelligence, Graduate School of AI, SNU': '서울대학교 AI대학원 AI학과',
+  'Research Staff, Boston University': '보스턴대학교 연구원',
   'Connectome Lab, Seoul National University': '서울대학교 커넥톰 연구실',
   'Brookhaven National Laboratory (BNL) Visiting Researcher': '브룩헤이븐 국립연구소(BNL) 방문연구원',
   // Alumni — where they are now

@@ -1,0 +1,20 @@
+{
+  "name": "Suin Cho",
+  "nameKo": "조수인",
+  "role": "Post-Master's Researcher",
+  "roleKo": "석사후 연구원",
+  "category": "staff",
+  "email": null,
+  "affiliations": [
+    "Connectome Lab, Seoul National University",
+    "Research Staff, Boston University"
+  ],
+  "education": [],
+  "researchInterests": [
+    "fMRI Foundation Models",
+    "Implicit Neural Representations",
+    "Art & Neuroscience"
+  ],
+  "passions": [],
+  "order": 24
+}

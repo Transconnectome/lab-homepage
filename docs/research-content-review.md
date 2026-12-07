@@ -673,4 +673,5 @@ PI 요청에 따라 `/join/winter-intern-2026/` 공고(한·영)의 연구 과�
   - KHBM 2026 추계 포스터상(이아현·이태양·윤유진): 연구실 Teams 성과 수집 글의 포스터 파일과 PI 축하 메시지. 상 이름은 확인하지 못해 "포스터상"으로만 적었다.
   - *Nature Communications* 게재 승인(2026-11-27): 편집부 승인 메일의 제목·저자. 출판 전이므로 결과 내용은 쓰지 않는다. 이상아 교수 소속(뇌인지과학과)은 윤유진 KHBM 포스터의 소속 표기로 확인했다.
   - *Imaging Neuroscience* 게재(2026-11-30 온라인): Crossref 10.1162/imag.a.1459.
-  - AAAI-27 Main Technical Track 채택(2026-12-02): AAAI 결정 메일. 조수인 연구원의 주도 여부는 Teams 게시와 레포 담당으로 추정했고, PI 확인 항목에 남겼다.
+  - AAAI-27 Main Technical Track 채택(2026-12-02): AAAI 결정 메일. 조수인 연구원이 1저자임은 본인 회신(Teams, 2026-12-07)으로 확인했다.
+- 구성원 카드 (2026-12-07 Teams 회신): 이규형 — 영문명 Kyu Hyung Lee(슬러그 kyu-hyung-lee로 변경), 소속 서울대학교 AI대학원 AI학과 석박사통합과정, 관심 주제 3개. 조수인 — 영문명 Suin Cho, 소속은 회신의 두 선택지(서울대학교 석사후 연구원 / Boston University Research Staff)를 둘 다 적었고, 관심 주제 3개. 사진은 둘 다 받는 대로 넣는다.
