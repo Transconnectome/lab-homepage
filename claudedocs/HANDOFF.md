@@ -1,11 +1,45 @@
 # HANDOFF — SNU Connectome Lab 홈페이지 (Transconnectome/lab-homepage)
 
-> 최종 갱신 **2026-10-20 KST**. 이 문서부터 읽고 시작할 것.
+> 최종 갱신 **2026-12-07 KST**. 이 문서부터 읽고 시작할 것.
 > 정본 = `main` · `/home/juke/git/lab-homepage`. 작업 시 현재 상태는 `git status --short --branch`로 확인한다.
 > 읽기 순서: 이 파일의 최신 절 → `docs/homepage-editorial-review-2026-10-20.md` → `docs/verification/2026-10-20/README.md` → `docs/research-content-review.md`.
 > 공식 홈페이지: https://www.connectomelab.com/ · 영어: https://www.connectomelab.com/en/.
 
-## 현재 인수인계 — 설명·그림 개편, 최종 독립 검증 및 Victory Audit 완료 (2026-10-21)
+## 현재 인수인계 — 12월 개편·디자인 주간 교대 운영 반영 (2026-12-07)
+
+사용자 목표: 구성원·소식을 최신으로 맞추고, 홈페이지가 PI 개인이 아니라 연구실을 내세우게 하며, 같은 내용에 디자인 두 벌(E·F)을 매주 번갈아 보여 준다. 사용자 지시("Merge to main")로 운영 배포까지 승인받아 반영했다.
+
+### 운영에 들어간 것 (`origin/main` = `d53c30e`, 배포 성공)
+
+- 구성원: 정안나 선생님 카드 삭제, 이은지 선생님 동문(박사 수료) 이동, 이규형 선생님(AI대학원 석박통합) 카드 추가(사진 없음), 조수인 선생님(석사후 연구원) 프로필 추가.
+- 소식 4건: KHBM 포스터상, Nature Communications 승인, Imaging Neuroscience, AAAI-27.
+- 연구실 중심: "차지욱 교수의 연구관"류 CTA·절을 연구실 관점으로 바꾸고, 홈 첫 문단의 PI 이름과 초록 PDF 링크를 뺐다.
+- 디자인 주간 교대(`f5b0d3b`, `15e8f18`): 빌드 날짜로 `<html data-theme>`을 정한다. 2026-12-07(월) 00:00 KST 주는 F, 다음 주(12/14)부터 E→F→… 정본은 `src/lib/theme.mjs`. 색은 `src/styles/global.css`의 CSS 변수 두 블록, 그 밖의 마크업 차이는 `Navbar.astro`·`HomePage.astro`의 테마 분기.
+  - 저장소 변수 `SITE_THEME`=`e`|`f`이면 그 디자인으로 고정, 비우면 교대, 다른 값이면 빌드 실패. `deploy.yml`·`research-radar.yml`이 읽는다.
+  - 배포: 매일 00:00 KST(`0 15 * * *`) + 월요일 00:30 KST 보조 빌드(`30 15 * * 0`).
+- 동문 카드 중복 줄 제거(`d53c30e`): 동문 12명이 직함과 소속에 같은 현재 소속을 갖고 있어 두 번 찍히던 것을 `MemberGrid.tsx`에서 한 번만 보여 준다. 데이터는 그대로다.
+
+### 검증
+
+- `npm test`(교대 경계·고정·잘못된 값·색 블록 동결 검사 포함), `npm run build`, `npm run test:site`(모든 페이지 `data-theme` 일치) 통과. CI `check.yml`은 `theme: [e, f]` 두 벌로 돈다.
+- 12경로 × 2폭 48쌍 픽셀 비교: E = 기존 운영 디자인+새 내용, F = 이전 F 브랜치와 동일.
+- 운영 www.connectomelab.com에서 `data-theme="f"`·새 내용·동문 카드 한 줄 표시를 확인했다.
+- 확인하지 못한 것: 12/14(월) 첫 빌드에서 E로 실제로 바뀌는지는 그날 확인해야 한다.
+
+### 남은 일
+
+1. 12/14 00:30 KST 이후 운영 HTML이 `data-theme="e"`인지 확인한다. 아니면 Actions 실행 기록과 `SITE_THEME` 변수부터 본다.
+2. 이규형 선생님 사진: 사용자 지시로 보류. 받으면 `public/assets/members/kyu-hyung-lee.jpg`로 넣고 `src/content/members/kyu-hyung-lee.json`의 사진 필드를 채운다(`suin-cho` 참고).
+3. PI 확인 대기 문구: KHBM 상의 정식 이름(현재 "포스터상"), Nature Communications 출판 전 공개 범위, AAAI 소식의 "주도" 표현, 이은지 선생님 동문 표기.
+4. 디자인을 더 넣으려면 `THEMES` 배열, CSS 변수 블록, 컴포넌트 분기를 함께 추가하고 `scripts/test_theme_rotation.mjs`의 색 목록을 갱신한다.
+
+### 브랜치와 규칙
+
+- 작업 브랜치(모두 origin에 있고 main에 포함됨): `content/2026-12-members-news`(`6abe964`), `design/option-f-soft-luminary`(`e536997`), `design/weekly-theme-rotation`(이 인계 커밋이 얹힘).
+- `main` push는 배포를 일으킨다. 사용자 승인 없이 main에 병합하지 않는다. PR 본문·커밋·사이트에 구성원 개인 사정이나 내부 기록을 넣지 않는다.
+- 로컬 전용: 이 세션의 미리보기 서버(100.92.111.86:4394 = F, :4395 = E, scratchpad의 빌드본). 다른 머신에는 없다.
+
+## 과거 인수인계 — 설명·그림 개편, 최종 독립 검증 및 Victory Audit 완료 (2026-10-21)
 
 사용자 목표: 세련되고 정보가 높은 연구실 홈페이지로 설명과 그림을 보강하고, 예비 연구자가 이곳에서 높은 수준의 연구를 할 수 있다고 느끼게 한다. `teamwork-preview`로 조사·편집·수리·검증을 수행했다. **독립 Forensic Audit(CLEAN) 및 독립 Victory Audit(VICTORY CONFIRMED), 구조화 Gate(PASS)를 모두 완료했다.** 본 문서는 완료된 최종 검증 결과와 pre-merge 상태를 기록하며, 사용자 승인 없는 임의 배포나 푸시는 수행하지 않았다.
 
