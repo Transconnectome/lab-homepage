@@ -22,6 +22,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    # Same weekly look as deploy.yml (src/lib/theme.mjs); honours the pin.
+    env:
+      SITE_THEME: ${{ vars.SITE_THEME }}
     steps:
       - uses: actions/checkout@v6
         with:

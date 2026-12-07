@@ -6,6 +6,9 @@ on:
   schedule:
     # Daily rebuild and redeploy at midnight KST (15:00 UTC)
     - cron: '0 15 * * *'
+    # The weekly look flips at Monday 00:00 KST; a second Monday build at
+    # 00:30 KST covers a delayed or dropped scheduled run.
+    - cron: '30 15 * * 0'
   workflow_dispatch:
 
 permissions:
@@ -23,7 +26,9 @@ jobs:
     name: Test and build
     runs-on: ubuntu-latest
     # The look rotates weekly by build date (src/lib/theme.mjs). Setting the
-    # repository variable SITE_THEME to e or f pins one look; unset = rotate.
+    # repository variable SITE_THEME to e or f pins one look; unset or empty
+    # = rotate; any other value fails the build. research-radar.yml reads the
+    # same variable.
     env:
       SITE_THEME: ${{ vars.SITE_THEME }}
     steps:

@@ -43,3 +43,31 @@ assert.throws(() => resolveTheme({ SITE_THEME: 'g' }, monday), /SITE_THEME/);
 
 assert.deepEqual([...THEMES].sort(), ['e', 'f']);
 console.log('theme rotation: all checks passed');
+
+// The two colour blocks in global.css are the whole design difference in
+// colour. Freeze them: theme E must stay main's Option E palette (f51e6c4) and
+// theme F the Option F palette (756d4bd).
+import { readFileSync } from 'node:fs';
+const css = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
+const block = (selector) => {
+  const start = css.indexOf(`${selector} {`);
+  assert.notEqual(start, -1, `missing ${selector} block`);
+  const body = css.slice(start, css.indexOf('}', start));
+  return Object.fromEntries([...body.matchAll(/--c-([a-z0-9-]+):\s*(\d+) (\d+) (\d+);/g)]
+    .map(([, name, r, g, b]) => [name, '#' + [r, g, b].map((v) => Number(v).toString(16).padStart(2, '0')).join('').toUpperCase()]));
+};
+const FROZEN = {
+  e: { paper: '#FAF9F6', ink: '#1C1917', 'ink-soft': '#44403C', 'ink-faint': '#57534E',
+    'lab-50': '#ECFEFF', 'lab-100': '#CFFAFE', 'lab-600': '#0891B2', 'lab-700': '#0E7490', 'lab-800': '#155E75', 'lab-900': '#164E63',
+    camel: '#9E2424', 'camel-dark': '#801818', 'camel-deep': '#801818', 'camel-soft': '#F2EFE9',
+    surface: '#FFFFFF', 'surface-subtle': '#FAF9F6', line: '#E7E5E4', 'line-subtle': '#F0ECE4', wash: '#F0ECE4',
+    oxblood: '#801818', 'oxblood-light': '#9E2424', 'oxblood-muted': '#A33838', 'oxblood-soft': '#F2EFE9' },
+  f: { paper: '#F7F5F0', ink: '#1D1C1A', 'ink-soft': '#524E48', 'ink-faint': '#5E5A53',
+    'lab-50': '#F7F1E9', 'lab-100': '#EFE4D4', 'lab-600': '#9A7752', 'lab-700': '#7A5B39', 'lab-800': '#634A2E', 'lab-900': '#4E3A24',
+    camel: '#9A7752', 'camel-dark': '#7A5B39', 'camel-deep': '#634A2E', 'camel-soft': '#EFECE5',
+    surface: '#FFFFFF', 'surface-subtle': '#FAF9F6', line: '#E8E4DA', 'line-subtle': '#F0EDE5', wash: '#EFECE5',
+    oxblood: '#7A5B39', 'oxblood-light': '#9A7752', 'oxblood-muted': '#8A6A47', 'oxblood-soft': '#EFECE5' },
+};
+assert.deepEqual(block(':root'), FROZEN.e);
+assert.deepEqual(block(':root[data-theme="f"]'), FROZEN.f);
+console.log('theme colour blocks: E and F palettes unchanged');
