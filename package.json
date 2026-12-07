@@ -7,7 +7,7 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "python3 scripts/test_radar_buckets.py && python3 scripts/test_ideas_pipeline.py && python3 scripts/test_news_from_issue.py && python3 scripts/test_content_contract.py",
+    "test": "python3 scripts/test_radar_buckets.py && python3 scripts/test_ideas_pipeline.py && python3 scripts/test_news_from_issue.py && python3 scripts/test_content_contract.py && node scripts/test_theme_rotation.mjs",
     "test:site": "python3 scripts/test_built_site.py",
     "test:research-map": "python3 scripts/test_research_map.py",
     "astro": "astro"

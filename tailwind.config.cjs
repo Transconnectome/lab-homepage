@@ -1,62 +1,62 @@
 /** @type {import('tailwindcss').Config} */
+const c = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
+
 module.exports = {
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
   theme: {
     extend: {
+      // Every colour except the 3D viewer band is a CSS variable whose value
+      // depends on <html data-theme> (weekly rotation, src/lib/theme.mjs).
+      // Values and contrast notes: src/styles/global.css, top of file.
       colors: {
-        // Option F "Soft Luminary": cashmere alabaster ground, espresso ink,
-        // one warm camel accent. Token names (paper/ink/lab/oxblood/line) are
-        // kept as aliases so every existing page picks up the new palette.
-        paper: '#F7F5F0',
+        paper: c('paper'),
         ink: {
-          DEFAULT: '#1D1C1A',
-          soft: '#524E48',
-          // F's mock used #858076 (3.6:1 on paper, fails AA). #5E5A53 keeps the
-          // warm grey but measures 6.3:1, safe for 12-13px Korean metadata.
-          faint: '#5E5A53',
+          DEFAULT: c('ink'),
+          soft: c('ink-soft'),
+          faint: c('ink-faint'),
         },
-        // Former cyan accent, now the camel scale. 700 and darker pass AA for
-        // text on paper and on white (5.7:1 and up).
+        // Cyan in theme E, camel in theme F.
         lab: {
-          50: '#F7F1E9',
-          100: '#EFE4D4',
-          600: '#9A7752',
-          700: '#7A5B39',
-          800: '#634A2E',
-          900: '#4E3A24',
+          50: c('lab-50'),
+          100: c('lab-100'),
+          600: c('lab-600'),
+          700: c('lab-700'),
+          800: c('lab-800'),
+          900: c('lab-900'),
         },
+        // Used only by theme F markup and its component classes.
         camel: {
-          DEFAULT: '#9A7752',
-          dark: '#7A5B39',
-          deep: '#634A2E',
-          soft: '#EFECE5',
+          DEFAULT: c('camel'),
+          dark: c('camel-dark'),
+          deep: c('camel-deep'),
+          soft: c('camel-soft'),
         },
         surface: {
-          DEFAULT: '#FFFFFF',
-          subtle: '#FAF9F6',
+          DEFAULT: c('surface'),
+          subtle: c('surface-subtle'),
         },
-        // The one dark "projection room" band (3D viewer)
+        // The one dark "projection room" band (3D viewer), same in both themes
         deep: {
           DEFAULT: '#0B1220',
           soft: '#111A2E',
           line: '#1E2A44',
         },
         line: {
-          DEFAULT: '#E8E4DA',
-          subtle: '#F0EDE5',
+          DEFAULT: c('line'),
+          subtle: c('line-subtle'),
         },
-        // Legacy Option E accent name, re-pointed to the camel scale.
-        // DEFAULT is the text-safe dark camel (5.7:1 on paper).
+        // Oxblood in theme E, dark camel in theme F.
         oxblood: {
-          DEFAULT: '#7A5B39',
-          light: '#9A7752',
-          muted: '#8A6A47',
-          soft: '#EFECE5',
+          DEFAULT: c('oxblood'),
+          light: c('oxblood-light'),
+          muted: c('oxblood-muted'),
+          soft: c('oxblood-soft'),
         },
       },
+      // No shadow in theme E (the variables resolve to a transparent shadow).
       boxShadow: {
-        soft: '0 4px 16px -2px rgba(29, 28, 26, 0.03), 0 16px 40px -4px rgba(29, 28, 26, 0.05)',
-        lift: '0 8px 24px -2px rgba(29, 28, 26, 0.04), 0 24px 60px -4px rgba(154, 119, 82, 0.12)',
+        soft: 'var(--shadow-soft)',
+        lift: 'var(--shadow-lift)',
       },
       fontFamily: {
         // Display resolves per glyph: MaruBuri's @font-face (global.css) is
@@ -64,7 +64,9 @@ module.exports = {
         // Latin skips straight to Newsreader / Hahmlet.
         display: ['MaruBuri', 'Newsreader', 'Hahmlet', 'Noto Serif KR', 'Georgia', 'serif'],
         serif: ['Newsreader', 'MaruBuri', 'Hahmlet', 'Georgia', 'serif'],
-        sans: ['Plus Jakarta Sans', 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'system-ui', '-apple-system', 'sans-serif'],
+        // Theme F puts Plus Jakarta Sans first for Latin; Hangul falls through
+        // to Pretendard in both themes.
+        sans: ['var(--font-sans)'],
         mono: ['IBM Plex Mono', 'Pretendard Variable', 'Pretendard', 'ui-monospace', 'monospace'],
       },
     },

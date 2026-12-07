@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import json
+import os
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent / "dist"
@@ -18,6 +19,7 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.path, self.ids, self.references, self.langs = path, set(), [], {}
         self.language, self.canonical, self.h1s = None, None, 0
+        self.theme = None
         self.duplicates = []
         self.corrections = 0
         self.images = []
@@ -31,6 +33,7 @@ class Page(HTMLParser):
             self.images.append(attrs.get("src"))
         if tag == "html":
             self.language = attrs.get("lang")
+            self.theme = attrs.get("data-theme")
         if tag == "h1":
             self.h1s += 1
         if "id" in attrs:
@@ -77,6 +80,11 @@ def main():
                 for record in records:
                     if record.get("imageHidden") and record.get("image") in page.images:
                         failures.append(f"{url_path}: an image marked for omission is rendered")
+            # Weekly design rotation: every page carries the same look, and a
+            # pinned SITE_THEME must be the look that was built.
+            expected_theme = os.environ.get("SITE_THEME", "").strip().lower()
+            if page.theme not in ("e", "f") or (expected_theme and page.theme != expected_theme):
+                failures.append(f"{url_path}: data-theme={page.theme!r}, expected {expected_theme or 'e or f'}")
             if page.language != lang or page.h1s != 1:
                 failures.append(f"{url_path}: language={page.language}, h1 count={page.h1s}")
             if (page.canonical or "").rstrip("/") != (SITE + url_path).rstrip("/"):
@@ -106,6 +114,9 @@ def main():
                     failures.append(f"{url_path}: missing local target {reference}")
                 elif parsed.fragment and destination in pages and unquote(parsed.fragment) not in pages[destination].ids:
                     failures.append(f"{url_path}: missing fragment {reference}")
+    themes = {page.theme for page in pages.values() if page.theme}
+    if len(themes) > 1:
+        failures.append(f"Pages disagree on data-theme: {sorted(themes)}")
     for route in LEGACY_ROUTES:
         legacy = target("/ko/" + route)
         if not legacy.exists() or "http-equiv=" not in legacy.read_text().lower():

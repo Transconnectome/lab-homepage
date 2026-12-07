@@ -11,6 +11,12 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    # The site alternates two looks weekly (src/lib/theme.mjs); build both.
+    strategy:
+      matrix:
+        theme: [e, f]
+    env:
+      SITE_THEME: ${{ matrix.theme }}
     steps:
       - uses: actions/checkout@v6
         with:
