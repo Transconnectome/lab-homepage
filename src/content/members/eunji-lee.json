@@ -1,12 +1,12 @@
 {
   "name": "Eunji Lee",
   "nameKo": "이은지",
-  "role": "PhD / Graduate Student",
-  "roleKo": "대학원생 (심리학과)",
-  "category": "phd",
-  "email": "leee4321@snu.ac.kr",
+  "role": "PhD Coursework Completed, Psychology, Seoul National University",
+  "roleKo": "서울대학교 심리학과 박사 수료",
+  "category": "alumni",
+  "email": null,
   "affiliations": [
-    "Department of Psychology, Seoul National University"
+    "PhD Coursework Completed, Psychology, Seoul National University"
   ],
   "education": [
     "BA in Psychology (Minor: Biological Sciences), Seoul National University"
@@ -21,6 +21,6 @@
     "Love and Life",
     "Scientific Discovery"
   ],
-  "order": 2,
+  "order": 41,
   "avatar": "/assets/members/eunji-lee.jpg"
 }
