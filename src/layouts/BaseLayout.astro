@@ -73,14 +73,15 @@ const enHref = lang === 'en' ? canonical : altHref;
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={ogImageUrl} />
 
-    <!-- Fonts: Hahmlet (display serif, KR+Latin), IBM Plex Mono (captions/data).
+    <!-- Fonts: Newsreader + Hahmlet (display serif), Plus Jakarta Sans (Latin UI/body,
+         Option F), IBM Plex Mono (captions/data).
          Only the weights actually used are requested. Korean webfonts ship one
          file per unicode subset per weight, so every unused weight multiplied
          the payload across ~13 Hangul subsets. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hahmlet:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hahmlet:wght@600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <!-- Pretendard Variable (body, KR+Latin) -->

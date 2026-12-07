@@ -43,9 +43,9 @@
   }
 
   body {
-    background-color: #faf9f6;
-    color: #1c1917;
-    font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+    background-color: #F7F5F0;
+    color: #1D1C1A;
+    font-family: 'Plus Jakarta Sans', 'Pretendard Variable', Pretendard, 'Noto Sans KR', system-ui, -apple-system, sans-serif;
     font-size: 1rem;
     line-height: 1.7;
 
@@ -76,8 +76,8 @@
   }
 
   ::selection {
-    background-color: #cffafe;
-    color: #164e63;
+    background-color: #EFE4D4;
+    color: #4E3A24;
   }
 
   a:hover {
@@ -91,7 +91,7 @@
 
   /* Visible keyboard focus everywhere */
   :focus-visible {
-    outline: 2px solid #0e7490;
+    outline: 2px solid #7A5B39;
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -192,7 +192,35 @@
 
   /* Editorial card on paper */
   .card {
-    @apply rounded-2xl border border-line bg-white;
+    @apply rounded-[20px] border border-line bg-white shadow-soft;
+  }
+
+  /* Option F surfaces and controls: soft white panels, pill buttons and a
+     pill badge for the hero label. */
+  .panel {
+    @apply rounded-[20px] border border-line bg-white shadow-soft p-6 sm:p-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-camel-deep hover:no-underline;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full border border-line bg-white px-6 py-3 text-sm font-semibold text-ink transition-shadow hover:shadow-lift hover:no-underline;
+  }
+
+  .badge-pill {
+    @apply inline-flex items-center gap-2.5 rounded-full border border-line bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-camel-dark shadow-sm;
+  }
+
+  .badge-pill::before {
+    content: '';
+    @apply h-1.5 w-1.5 rounded-full bg-camel;
+  }
+
+  .badge-pill:lang(ko) {
+    @apply normal-case tracking-normal;
+    font-size: 0.8125rem;
   }
 
   /* Quiet chip. Chips mix scripts (English enum values next to Korean labels),
@@ -262,7 +290,7 @@
     font-size: 0.68rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #801818;
+    color: #7A5B39;
     font-weight: 600;
     margin-right: 6px;
     white-space: nowrap;
@@ -273,8 +301,8 @@
 
   .opt-e-rota-tab {
     background: #FFFFFF;
-    border: 1px solid #E7E5E4;
-    color: #44403C;
+    border: 1px solid #E8E4DA;
+    color: #524E48;
     padding: 6px 14px;
     font-size: 0.775rem;
     font-weight: 500;
@@ -289,15 +317,15 @@
   }
 
   .opt-e-rota-tab:hover {
-    border-color: #801818;
-    color: #801818;
+    border-color: #7A5B39;
+    color: #7A5B39;
     text-decoration: none;
   }
 
   .opt-e-rota-tab.active {
-    background: #801818;
-    border-color: #801818;
-    color: #FAF9F6;
+    background: #7A5B39;
+    border-color: #7A5B39;
+    color: #F7F5F0;
     font-weight: 600;
     text-decoration: none;
   }
@@ -312,8 +340,8 @@
   }
 
   .opt-e-rota-tab:not(.active) .opt-e-rota-badge {
-    background: #F0ECE4;
-    color: #57534E;
+    background: #EFECE5;
+    color: #5E5A53;
   }
 
   .opt-e-hero-eyebrow {
@@ -321,7 +349,7 @@
     font-size: 0.72rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: #801818;
+    color: #7A5B39;
     margin-bottom: 1.5rem;
     display: inline-flex;
     align-items: center;
@@ -332,7 +360,7 @@
     content: "";
     width: 36px;
     height: 1px;
-    background: #801818;
+    background: #7A5B39;
     opacity: 0.45;
   }
 
@@ -341,8 +369,8 @@
     grid-template-columns: repeat(4, 1fr);
     gap: 1.5rem;
     padding: 1.75rem 0;
-    border-top: 1px solid #E7E5E4;
-    border-bottom: 1px solid #E7E5E4;
+    border-top: 1px solid #E8E4DA;
+    border-bottom: 1px solid #E8E4DA;
     margin: 2.5rem 0 3.5rem;
   }
 
@@ -350,7 +378,7 @@
     font-family: 'Newsreader', 'MaruBuri', 'Hahmlet', serif;
     font-size: 2.15rem;
     font-weight: 600;
-    color: #1C1917;
+    color: #1D1C1A;
     line-height: 1.1;
     margin-bottom: 0.25rem;
   }
@@ -358,20 +386,20 @@
   .opt-e-summary-item .label {
     font-size: 0.825rem;
     font-weight: 600;
-    color: #1C1917;
+    color: #1D1C1A;
     margin-bottom: 0.2rem;
   }
 
   .opt-e-summary-item .desc {
     font-size: 0.775rem;
-    color: #57534E;
+    color: #5E5A53;
     line-height: 1.55;
     word-break: keep-all;
   }
 
   .opt-e-section {
     padding: 4rem 0;
-    border-bottom: 1px solid #E7E5E4;
+    border-bottom: 1px solid #E8E4DA;
   }
 
   .opt-e-section-header {
@@ -387,7 +415,7 @@
     font-family: var(--font-mono, 'IBM Plex Mono', monospace);
     font-size: 0.72rem;
     letter-spacing: 0.15em;
-    color: #801818;
+    color: #7A5B39;
     text-transform: uppercase;
     font-weight: 600;
   }
@@ -396,7 +424,7 @@
     font-family: 'MaruBuri', 'Newsreader', 'Hahmlet', serif;
     font-size: 2.15rem;
     font-weight: 600;
-    color: #1C1917;
+    color: #1D1C1A;
     letter-spacing: -0.015em;
     word-break: keep-all;
   }
@@ -411,7 +439,7 @@
     font-family: 'MaruBuri', 'Newsreader', 'Hahmlet', serif;
     font-size: 1.45rem;
     font-weight: 600;
-    color: #1C1917;
+    color: #1D1C1A;
     margin-bottom: 1rem;
     line-height: 1.35;
     word-break: keep-all;
@@ -420,23 +448,23 @@
   .opt-e-essay-col p {
     font-size: 0.975rem;
     line-height: 1.85;
-    color: #44403C;
+    color: #524E48;
     margin-bottom: 1.25rem;
     word-break: keep-all;
   }
 
   .opt-e-essay-col p strong {
-    color: #1C1917;
+    color: #1D1C1A;
     font-weight: 600;
   }
 
   .opt-e-pullquote {
-    border-left: 2px solid #801818;
+    border-left: 2px solid #7A5B39;
     padding: 0.5rem 0 0.5rem 1.25rem;
     font-family: 'Newsreader', 'MaruBuri', 'Hahmlet', serif;
     font-size: 1.05rem;
     font-style: italic;
-    color: #1C1917;
+    color: #1D1C1A;
     line-height: 1.7;
     margin: 1.75rem 0;
     word-break: keep-all;
@@ -453,7 +481,7 @@
     grid-template-columns: 80px 1.2fr 1fr;
     gap: 2.25rem;
     padding-bottom: 2.5rem;
-    border-bottom: 1px solid #F0ECE4;
+    border-bottom: 1px solid #EFECE5;
   }
 
   .opt-e-inquiry-row:last-child {
@@ -465,7 +493,7 @@
     font-family: var(--font-mono, 'IBM Plex Mono', monospace);
     font-size: 0.8rem;
     font-weight: 600;
-    color: #801818;
+    color: #7A5B39;
     padding-top: 0.25rem;
   }
 
@@ -474,7 +502,7 @@
     font-family: 'MaruBuri', 'Newsreader', 'Hahmlet', serif;
     font-size: 1.45rem;
     font-weight: 600;
-    color: #1C1917;
+    color: #1D1C1A;
     margin-bottom: 0.65rem;
     line-height: 1.3;
     word-break: keep-all;
@@ -484,7 +512,7 @@
     font-family: 'Newsreader', 'MaruBuri', 'Hahmlet', serif;
     font-style: italic;
     font-size: 0.95rem;
-    color: #9E2424;
+    color: #9A7752;
     margin-bottom: 0.85rem;
     line-height: 1.6;
     word-break: keep-all;
@@ -493,13 +521,13 @@
   .opt-e-inquiry-body {
     font-size: 0.925rem;
     line-height: 1.8;
-    color: #44403C;
+    color: #524E48;
     word-break: keep-all;
   }
 
   .opt-e-inquiry-spec-block {
     background: #FFFFFF;
-    border: 1px solid #E7E5E4;
+    border: 1px solid #E8E4DA;
     padding: 1.25rem 1.5rem;
     display: flex;
     flex-direction: column;
@@ -512,14 +540,14 @@
     font-size: 0.65rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #57534E;
+    color: #5E5A53;
     margin-bottom: 0.25rem;
   }
 
   .opt-e-inquiry-spec-item .meta-val {
     font-size: 0.825rem;
     font-weight: 600;
-    color: #1C1917;
+    color: #1D1C1A;
   }
 
   .opt-e-figure-plate {
@@ -527,15 +555,15 @@
     grid-template-columns: 1.1fr 1fr;
     gap: 2.5rem;
     background: #FFFFFF;
-    border: 1px solid #E7E5E4;
+    border: 1px solid #E8E4DA;
     padding: 2rem;
     margin-bottom: 2.5rem;
     align-items: center;
   }
 
   .opt-e-figure-img-wrap {
-    border: 1px solid #E7E5E4;
-    background: #FAF9F6;
+    border: 1px solid #E8E4DA;
+    background: #F7F5F0;
     padding: 0.75rem;
   }
 
@@ -555,7 +583,7 @@
   .opt-e-figure-caption .fig-tag {
     font-family: var(--font-mono, 'IBM Plex Mono', monospace);
     font-size: 0.7rem;
-    color: #801818;
+    color: #7A5B39;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     font-weight: 600;
@@ -566,7 +594,7 @@
     font-family: 'MaruBuri', 'Newsreader', 'Hahmlet', serif;
     font-size: 1.35rem;
     font-weight: 600;
-    color: #1C1917;
+    color: #1D1C1A;
     line-height: 1.35;
     word-break: keep-all;
   }
@@ -574,15 +602,15 @@
   .opt-e-figure-caption p {
     font-size: 0.875rem;
     line-height: 1.75;
-    color: #44403C;
+    color: #524E48;
     word-break: keep-all;
   }
 
   .opt-e-figure-citation {
     font-family: var(--font-mono, 'IBM Plex Mono', monospace);
     font-size: 0.75rem;
-    color: #57534E;
-    border-top: 1px solid #F0ECE4;
+    color: #5E5A53;
+    border-top: 1px solid #EFECE5;
     padding-top: 0.75rem;
   }
 
@@ -591,7 +619,7 @@
     grid-template-columns: 200px 1fr;
     gap: 2.5rem;
     background: #FFFFFF;
-    border: 1px solid #E7E5E4;
+    border: 1px solid #E8E4DA;
     padding: 2rem;
     margin-bottom: 2.5rem;
     align-items: center;
@@ -602,7 +630,7 @@
     height: 240px;
     object-fit: cover;
     object-position: top;
-    border: 1px solid #E7E5E4;
+    border: 1px solid #E8E4DA;
     display: block;
   }
 
@@ -611,13 +639,13 @@
     font-family: 'MaruBuri', 'Newsreader', 'Hahmlet', serif;
     font-size: 1.65rem;
     font-weight: 600;
-    color: #1C1917;
+    color: #1D1C1A;
     margin-bottom: 0.25rem;
   }
 
   .opt-e-pi-details .title-sub {
     font-size: 0.85rem;
-    color: #57534E;
+    color: #5E5A53;
     margin-bottom: 1rem;
   }
 
@@ -626,7 +654,7 @@
     font-size: 1rem;
     font-style: italic;
     line-height: 1.75;
-    color: #1C1917;
+    color: #1D1C1A;
     margin-bottom: 1rem;
     word-break: keep-all;
   }
@@ -634,7 +662,7 @@
   .opt-e-pi-bio {
     font-size: 0.875rem;
     line-height: 1.75;
-    color: #44403C;
+    color: #524E48;
     word-break: keep-all;
   }
 
@@ -646,7 +674,7 @@
 
   .opt-e-fellow-tile {
     background: #FFFFFF;
-    border: 1px solid #E7E5E4;
+    border: 1px solid #E8E4DA;
     padding: 1rem;
     display: flex;
     flex-direction: column;
@@ -655,7 +683,7 @@
   }
 
   .opt-e-fellow-tile:hover {
-    border-color: #801818;
+    border-color: #7A5B39;
   }
 
   .opt-e-fellow-tile img {
@@ -664,14 +692,14 @@
     object-fit: cover;
     object-position: top;
     display: block;
-    background: #F0ECE4;
+    background: #EFECE5;
   }
 
   .opt-e-fellow-name {
     font-family: 'MaruBuri', 'Newsreader', 'Hahmlet', serif;
     font-size: 1rem;
     font-weight: 600;
-    color: #1C1917;
+    color: #1D1C1A;
   }
 
   .opt-e-fellow-role {
@@ -679,14 +707,14 @@
     font-size: 0.65rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #801818;
+    color: #7A5B39;
     font-weight: 600;
   }
 
   .opt-e-fellow-focus {
     font-size: 0.775rem;
     line-height: 1.55;
-    color: #57534E;
+    color: #5E5A53;
     word-break: keep-all;
   }
 
@@ -698,7 +726,7 @@
 
   .opt-e-pub-entry {
     background: #FFFFFF;
-    border: 1px solid #E7E5E4;
+    border: 1px solid #E8E4DA;
     padding: 1.5rem 1.75rem;
     display: grid;
     grid-template-columns: 1fr auto;
@@ -711,7 +739,7 @@
     font-size: 0.7rem;
     font-weight: 600;
     letter-spacing: 0.12em;
-    color: #801818;
+    color: #7A5B39;
     text-transform: uppercase;
     margin-bottom: 0.35rem;
   }
@@ -720,28 +748,28 @@
     font-family: 'Newsreader', 'MaruBuri', 'Hahmlet', serif;
     font-size: 1.25rem;
     font-weight: 600;
-    color: #1C1917;
+    color: #1D1C1A;
     line-height: 1.4;
     margin-bottom: 0.35rem;
   }
 
   .opt-e-pub-entry .authors {
     font-size: 0.825rem;
-    color: #44403C;
+    color: #524E48;
     margin-bottom: 0.5rem;
   }
 
   .opt-e-pub-entry .significance {
     font-size: 0.85rem;
-    color: #57534E;
+    color: #5E5A53;
     line-height: 1.65;
     word-break: keep-all;
   }
 
   .opt-e-btn-copy {
     background: transparent;
-    border: 1px solid #E7E5E4;
-    color: #44403C;
+    border: 1px solid #E8E4DA;
+    color: #524E48;
     padding: 0.5rem 0.85rem;
     font-family: var(--font-mono, 'IBM Plex Mono', monospace);
     font-size: 0.7rem;
@@ -755,9 +783,9 @@
   }
 
   .opt-e-btn-copy:hover {
-    border-color: #801818;
-    color: #801818;
-    background: #F2EFE9;
+    border-color: #7A5B39;
+    color: #7A5B39;
+    background: #EFECE5;
     text-decoration: none;
   }
 
@@ -767,7 +795,7 @@
 
   .opt-e-prospectus-card {
     background: #FFFFFF;
-    border: 1px solid #E7E5E4;
+    border: 1px solid #E8E4DA;
     padding: 2.75rem 2.5rem;
     display: grid;
     grid-template-columns: 1.2fr 1fr;
@@ -780,7 +808,7 @@
     font-family: 'MaruBuri', 'Newsreader', 'Hahmlet', serif;
     font-size: 1.65rem;
     font-weight: 600;
-    color: #1C1917;
+    color: #1D1C1A;
     margin-bottom: 0.85rem;
     word-break: keep-all;
   }
@@ -788,12 +816,12 @@
   .opt-e-prospectus-card p {
     font-size: 0.95rem;
     line-height: 1.8;
-    color: #44403C;
+    color: #524E48;
     word-break: keep-all;
   }
 
   .opt-e-prospectus-contact {
-    border-left: 1px solid #E7E5E4;
+    border-left: 1px solid #E8E4DA;
     padding-left: 2.25rem;
     display: flex;
     flex-direction: column;
@@ -805,13 +833,13 @@
     font-size: 0.7rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #57534E;
+    color: #5E5A53;
   }
 
   .opt-e-prospectus-contact a.email {
     font-family: var(--font-mono, 'IBM Plex Mono', monospace);
     font-size: 0.925rem;
-    color: #801818;
+    color: #7A5B39;
     text-decoration: none;
     font-weight: 600;
   }
@@ -823,15 +851,15 @@
   .opt-e-prospectus-contact .address {
     font-size: 0.825rem;
     line-height: 1.6;
-    color: #44403C;
+    color: #524E48;
   }
 
   .opt-e-toast {
     position: fixed;
     bottom: 24px;
     right: 24px;
-    background: #1C1917;
-    color: #FAF9F6;
+    background: #1D1C1A;
+    color: #F7F5F0;
     padding: 10px 18px;
     font-family: var(--font-mono, 'IBM Plex Mono', monospace);
     font-size: 0.8rem;
@@ -893,9 +921,17 @@
     }
     .opt-e-prospectus-contact {
       border-left: none;
-      border-top: 1px solid #E7E5E4;
+      border-top: 1px solid #E8E4DA;
       padding-left: 0;
       padding-top: 1.25rem;
     }
   }
+}
+
+/* Option F hero accent: Latin headline line in Newsreader italic. Hangul has
+   no true italic, so Korean keeps the upright display face. */
+.hero-focus:lang(en) {
+  font-family: 'Newsreader', 'MaruBuri', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
 }

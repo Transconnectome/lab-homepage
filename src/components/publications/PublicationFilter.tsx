@@ -278,7 +278,7 @@ export default function PublicationFilter({ publications, lang = 'en' }: Props) 
                 disabled={venueType !== 'all'}
                 aria-describedby={venueType === 'all' ? undefined : 'pub-preprint-note'}
                 onChange={(event) => setIncludePreprints(event.target.checked)}
-                className="border-line accent-[#0E7490] disabled:opacity-50"
+                className="border-line accent-[#7A5B39] disabled:opacity-50"
               />
               {L.includePreprints}
             </label>

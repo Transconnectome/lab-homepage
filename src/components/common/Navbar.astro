@@ -57,7 +57,7 @@ const langHref = altLangPath(pathname, lang);
     <div class="flex items-center gap-2">
       <a
         href={langHref}
-        class="px-3 py-2 rounded-lg border border-line bg-white text-sm text-ink-soft hover:text-lab-800 hover:border-lab-600/40 transition-colors font-medium"
+        class="px-4 py-2 rounded-full border border-line bg-white text-sm text-ink-soft hover:text-lab-800 hover:border-lab-600/40 hover:no-underline transition-colors font-medium"
         aria-label={lang === 'ko' ? 'Switch to English' : '한국어로 보기'}
         lang={lang === 'ko' ? 'en' : 'ko'}
       >
@@ -65,14 +65,14 @@ const langHref = altLangPath(pathname, lang);
       </a>
       <a
         href={localePath(lang, '/join')}
-        class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-lab-700 hover:bg-lab-800 text-white font-semibold text-sm transition-colors"
+        class="hidden sm:inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-ink hover:bg-camel-deep hover:no-underline text-white font-semibold text-sm transition-colors"
       >
         {t('nav.join')}
       </a>
 
       <button
         id="mobile-menu-btn"
-        class="lg:hidden p-2 rounded-lg border border-line bg-white text-ink-soft hover:text-ink"
+        class="lg:hidden p-2 rounded-full border border-line bg-white text-ink-soft hover:text-ink"
         aria-label="Toggle menu"
         aria-expanded="false"
         aria-controls="mobile-menu"
