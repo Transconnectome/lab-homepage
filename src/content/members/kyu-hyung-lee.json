@@ -1,0 +1,19 @@
+{
+  "name": "Kyu Hyung Lee",
+  "nameKo": "이규형",
+  "role": "Integrated MS-PhD / Graduate Student",
+  "roleKo": "석박사통합과정 (AI대학원 AI학과)",
+  "category": "phd",
+  "email": null,
+  "affiliations": [
+    "Department of Artificial Intelligence, Graduate School of AI, SNU"
+  ],
+  "education": [],
+  "researchInterests": [
+    "Multimodal Neural Foundation Models",
+    "Cross-Species Neural Representation Learning",
+    "Generalizable & Calibration-Free BCI"
+  ],
+  "passions": [],
+  "order": 19.5
+}
