@@ -32,9 +32,9 @@ export const ui = {
     'home.mottoCredit': 'Leonardo da Vinci',
     'home.missionLead': 'Understanding people',
     'home.missionFocus': 'through connections.',
-    'home.metaDesc': 'Led by Jiook Cha at SNU, we study connections among genes, brain, behavior, and environment to understand human cognition, emotion, and mental health.',
+    'home.metaDesc': 'The SNU Connectome Lab studies connections among genes, brain, behavior, and environment to understand human cognition, emotion, and mental health.',
     'home.heroDesc':
-      'Why do people think, feel, and change differently? At the SNU Connectome Lab, led by Jiook Cha, we seek answers in the relationships among genes, brain, behavior, and environment. We study theories that could explain these relationships and predictive models that could apply to new people.',
+      'Why do people think, feel, and change differently? At the SNU Connectome Lab, we seek answers in the relationships among genes, brain, behavior, and environment. We study theories that could explain these relationships and predictive models that could apply to new people.',
     'home.inquiryEyebrow': 'Our approach',
     'home.inquiryTitle': 'What it means to study connections',
     'home.connectionDesc': 'A connectome maps connections within the brain. Our questions extend to how brain activity relates to a person’s experiences and circumstances. In developmental research, for example, we examine genetic variation and brain measurements alongside behavior, family relationships, school experience, and neighborhood conditions. This helps us ask what each observation reveals when read in relation to the others.',
@@ -267,9 +267,9 @@ export const ui = {
     'home.mottoCredit': 'Leonardo da Vinci',
     'home.missionLead': '인간을 이해하기 위해',
     'home.missionFocus': '연결을 연구합니다.',
-    'home.metaDesc': '차지욱 교수가 이끄는 서울대학교 커넥톰 연구실. 유전·뇌·행동·환경의 연결을 통해 인간의 인지·정서·정신건강을 연구합니다.',
+    'home.metaDesc': '서울대학교 커넥톰 연구실. 유전·뇌·행동·환경의 연결을 통해 인간의 인지·정서·정신건강을 연구합니다.',
     'home.heroDesc':
-      '사람마다 생각하고 느끼며 변화하는 모습은 왜 다를까요? 차지욱 교수가 이끄는 서울대학교 커넥톰 연구실은 유전·뇌·행동·환경 사이의 관계에서 그 답을 찾고자 합니다. 이 관계를 설명할 이론과 새로운 사람에게도 적용할 수 있는 예측 모델을 함께 연구합니다.',
+      '사람마다 생각하고 느끼며 변화하는 모습은 왜 다를까요? 서울대학교 커넥톰 연구실은 유전·뇌·행동·환경 사이의 관계에서 그 답을 찾고자 합니다. 이 관계를 설명할 이론과 새로운 사람에게도 적용할 수 있는 예측 모델을 함께 연구합니다.',
     'home.inquiryEyebrow': '연구의 출발점',
     'home.inquiryTitle': '연결을 연구한다는 것',
     'home.connectionDesc': '커넥톰은 뇌 안의 연결을 담은 지도입니다. 우리의 질문은 뇌 활동이 한 사람의 경험과 삶의 조건에 어떻게 이어지는지로 확장됩니다. 가령 발달 연구에서는 유전적 차이와 뇌영상에 행동, 가족 관계, 학교 경험, 이웃 환경을 함께 놓고 살펴봅니다. 각각의 관측을 서로 연결해 읽을 때 무엇을 새롭게 알 수 있는지 묻는 것입니다.',
