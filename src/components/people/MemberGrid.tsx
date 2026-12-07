@@ -78,6 +78,13 @@ export default function MemberGrid({ members, lang = 'en' }: Props) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
         {filtered.map((member) => {
           const anchor = memberAnchor(member.name);
+          const role = lang === 'ko' && member.roleKo ? member.roleKo : member.role;
+          // Alumni records keep their current position in both role and
+          // affiliations; show it once.
+          const affiliations = member.affiliations
+            .filter((affiliation) => affiliation !== member.role)
+            .map((affiliation) => affiliationLabel(lang, affiliation))
+            .filter((label) => label !== role);
           return (
             <article key={member.name} id={anchor} aria-labelledby={`${anchor}-name`} className="min-w-0 border-t border-line pt-5 scroll-mt-24 flex flex-col gap-5">
               {member.avatar && (
@@ -100,9 +107,9 @@ export default function MemberGrid({ members, lang = 'en' }: Props) {
                     {lang === 'ko' ? member.name : member.nameKo}
                   </p>
                 )}
-                <p className="text-sm font-medium text-ink-soft">{lang === 'ko' && member.roleKo ? member.roleKo : member.role}</p>
-                {member.affiliations.length > 0 && (
-                  <p className="text-sm text-ink-soft leading-relaxed">{member.affiliations.map((affiliation) => affiliationLabel(lang, affiliation)).join(' · ')}</p>
+                <p className="text-sm font-medium text-ink-soft">{role}</p>
+                {affiliations.length > 0 && (
+                  <p className="text-sm text-ink-soft leading-relaxed">{affiliations.join(' · ')}</p>
                 )}
               </div>
 
