@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useRef } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { isCsAiConference } from '../../utils/publications';
 
 interface PublicationItem {
@@ -9,8 +9,6 @@ interface PublicationItem {
   month?: string | null;
   doi?: string | null;
   url?: string | null;
-  pdfUrl?: string | null;
-  codeUrl?: string | null;
   tags: string[];
   featured?: boolean;
   spotlight?: string | null;
@@ -40,11 +38,7 @@ const LABELS: Record<'en' | 'ko', Record<string, string>> = {
     allTopics: 'All topics',
     includePreprints: 'Include preprints',
     paper: 'Paper',
-    code: 'Code',
     abstract: 'Abstract',
-    copyBibtex: 'Copy BibTeX',
-    copied: 'Copied',
-    copyFailed: 'Could not copy. Check clipboard access and try again.',
     noMatch: 'No publications matched',
     noMatchDesc: 'Clear the filters or try a different search term.',
     etAl: 'authors',
@@ -71,11 +65,7 @@ const LABELS: Record<'en' | 'ko', Record<string, string>> = {
     allTopics: '전체 주제',
     includePreprints: '프리프린트 포함',
     paper: '논문',
-    code: '코드',
     abstract: '초록',
-    copyBibtex: 'BibTeX 복사',
-    copied: '복사됨',
-    copyFailed: '복사하지 못했습니다. 클립보드 접근을 확인한 뒤 다시 시도해 주세요.',
     noMatch: '조건에 맞는 논문이 없습니다',
     noMatchDesc: '필터를 해제하거나 다른 검색어를 시도해 보세요.',
     etAl: '명의 저자',
@@ -95,28 +85,6 @@ const LABELS: Record<'en' | 'ko', Record<string, string>> = {
   },
 };
 
-function bibtexKey(pub: PublicationItem): string {
-  const first = pub.authors[0] || 'connectomelab';
-  const family = first.trim().split(/\s+/).pop() || 'connectomelab';
-  const word = (pub.title.match(/[A-Za-z]{4,}/) || ['paper'])[0].toLowerCase();
-  return `${family.toLowerCase().replace(/[^a-z]/g, '')}${pub.year}${word}`;
-}
-
-function bibtexEntry(pub: PublicationItem): string {
-  const kind = pub.kind ?? 'journal';
-  const conference = kind === 'conference' || kind === 'workshop';
-  const entryType = conference ? 'inproceedings' : kind === 'preprint' ? 'unpublished' : 'article';
-  const fields = [
-    `title={${pub.title}}`,
-    `author={${pub.authors.join(' and ')}}`,
-    kind === 'preprint' ? 'note={Preprint}' : `${conference ? 'booktitle' : 'journal'}={${pub.venue}}`,
-    `year={${pub.year}}`,
-    ...(pub.doi ? [`doi={${pub.doi}}`] : []),
-    ...(pub.url ? [`url={${pub.url}}`] : []),
-  ];
-  return `@${entryType}{${bibtexKey(pub)},\n  ${fields.join(',\n  ')}\n}`;
-}
-
 const publicationId = (pub: PublicationItem) => pub.doi || pub.url || `${pub.year}:${pub.title}`;
 const CONTROL_CLASS = 'form-field min-w-0 py-2.5 focus:border-lab-700';
 
@@ -125,11 +93,8 @@ export default function PublicationFilter({ publications, lang = 'en' }: Props) 
   const [selectedTag, setSelectedTag] = useState('All');
   const [selectedYear, setSelectedYear] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const [copyFeedback, setCopyFeedback] = useState<{ id: string; status: 'copied' | 'error' } | null>(null);
   const [includePreprints, setIncludePreprints] = useState(false);
   const [venueType, setVenueType] = useState<VenueType>('all');
-  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const copyAttempt = useRef(0);
 
   // Read after mount so the initial hydrated markup matches the static page.
   // A direct ?type= link is not rewritten while that initial state is loading.
@@ -143,11 +108,6 @@ export default function PublicationFilter({ publications, lang = 'en' }: Props) 
     readVenueType();
     window.addEventListener('popstate', readVenueType);
     return () => window.removeEventListener('popstate', readVenueType);
-  }, []);
-
-  useEffect(() => () => {
-    if (copyTimer.current) clearTimeout(copyTimer.current);
-    copyAttempt.current += 1;
   }, []);
 
   const selectVenueType = (next: VenueType) => {
@@ -209,21 +169,6 @@ export default function PublicationFilter({ publications, lang = 'en' }: Props) 
 
   const kindLabel = (kind?: string) => kind === 'conference' ? L.kindConference
     : kind === 'workshop' ? L.kindWorkshop : kind === 'preprint' ? L.kindPreprint : L.kindJournal;
-
-  const copyBibtex = async (pub: PublicationItem) => {
-    const attempt = ++copyAttempt.current;
-    if (copyTimer.current) clearTimeout(copyTimer.current);
-    setCopyFeedback(null);
-    try {
-      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
-      await navigator.clipboard.writeText(bibtexEntry(pub));
-      if (attempt !== copyAttempt.current) return;
-      setCopyFeedback({ id: publicationId(pub), status: 'copied' });
-      copyTimer.current = setTimeout(() => setCopyFeedback(null), 2500);
-    } catch {
-      if (attempt === copyAttempt.current) setCopyFeedback({ id: publicationId(pub), status: 'error' });
-    }
-  };
 
   const authorNames = (pub: PublicationItem, authors: string[]) => authors.map((author, index) => (
     <React.Fragment key={`${author}-${index}`}>
@@ -297,8 +242,7 @@ export default function PublicationFilter({ publications, lang = 'en' }: Props) 
               {entries.map((pub) => {
                 const id = publicationId(pub);
                 const visibleAuthors = pub.authors.slice(0, MAX_VISIBLE_AUTHORS);
-                const doiUrl = pub.doi ? (/^https?:\/\//i.test(pub.doi) ? pub.doi : `https://doi.org/${pub.doi}`) : null;
-                const feedback = copyFeedback?.id === id ? copyFeedback.status : null;
+                const paperUrl = pub.url || (pub.doi ? `https://doi.org/${pub.doi}` : null);
                 return (
                   <li key={id} className="py-6 tb:py-3">
                     <article className="space-y-2.5 tb:space-y-0.5" data-publication-kind={pub.kind ?? 'journal'}>
@@ -307,7 +251,7 @@ export default function PublicationFilter({ publications, lang = 'en' }: Props) 
                         {pub.authors.length > MAX_VISIBLE_AUTHORS && <span> … et al.</span>}
                       </p>
                       <h3 className="text-base sm:text-lg font-semibold text-ink leading-snug" lang="en">
-                        {pub.url ? <a href={pub.url} target="_blank" rel="noreferrer" className="hover:underline underline-offset-4">{pub.title}</a> : pub.title}
+                        {paperUrl ? <a href={paperUrl} target="_blank" rel="noreferrer" className="hover:underline underline-offset-4">{pub.title}</a> : pub.title}
                       </h3>
                       <p className="text-sm text-ink-soft leading-relaxed">
                         <cite className="italic" lang="en">{pub.venue}</cite>. <span lang="en">{pub.year}</span>
@@ -315,16 +259,7 @@ export default function PublicationFilter({ publications, lang = 'en' }: Props) 
                         {pub.spotlight && <span className="text-ink-faint" lang="en"> · {pub.spotlight}</span>}
                       </p>
                       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm pt-1">
-                        {doiUrl && <a href={doiUrl} target="_blank" rel="noreferrer" className="text-link">DOI</a>}
-                        {pub.url && <a href={pub.url} target="_blank" rel="noreferrer" className="text-link">{L.paper}</a>}
-                        {pub.pdfUrl && <a href={pub.pdfUrl} target="_blank" rel="noreferrer" className="text-link">PDF</a>}
-                        {pub.codeUrl && <a href={pub.codeUrl} target="_blank" rel="noreferrer" className="text-link">{L.code}</a>}
-                        <button type="button" onClick={() => void copyBibtex(pub)} className="text-link" aria-label={`${L.copyBibtex}: ${pub.title}`} data-bibtex-copy>
-                          BibTeX
-                        </button>
-                        <span role="status" className="text-xs text-ink-soft">
-                          {feedback === 'copied' ? L.copied : feedback === 'error' ? L.copyFailed : ''}
-                        </span>
+                        {paperUrl && <a href={paperUrl} target="_blank" rel="noreferrer" className="text-link" aria-label={`${L.paper}: ${pub.title}`}>{L.paper}</a>}
                       </div>
                       {pub.authors.length > MAX_VISIBLE_AUTHORS && (
                         <details className="text-sm text-ink-soft pt-1">
