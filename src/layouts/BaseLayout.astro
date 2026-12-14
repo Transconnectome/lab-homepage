@@ -75,16 +75,18 @@ const enHref = lang === 'en' ? canonical : altHref;
     <meta property="twitter:image" content={ogImageUrl} />
 
     <!-- Fonts: Newsreader + Hahmlet (display serif), IBM Plex Mono (captions/data),
-         and Plus Jakarta Sans (Latin UI/body) only in the weeks theme F is live.
+         and Plus Jakarta Sans (Latin UI/body) only in the weeks theme F is live. Theme B uses system faces and loads none of them.
          Only the weights actually used are requested. Korean webfonts ship one
          file per unicode subset per weight, so every unused weight multiplied
          the payload across ~13 Hangul subsets. -->
+    {SITE_THEME !== 'b' && <>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href={`https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hahmlet:wght@600&family=IBM+Plex+Mono:wght@400;500${SITE_THEME === 'f' ? '&family=Plus+Jakarta+Sans:wght@400;500;600;700' : ''}&display=swap`}
       rel="stylesheet"
     />
+    </>}
     <!-- Pretendard Variable (body, KR+Latin) -->
     <link
       rel="stylesheet"

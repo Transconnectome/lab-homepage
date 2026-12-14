@@ -227,7 +227,7 @@ export default function PublicationFilter({ publications, lang = 'en' }: Props) 
 
   const authorNames = (pub: PublicationItem, authors: string[]) => authors.map((author, index) => (
     <React.Fragment key={`${author}-${index}`}>
-      <span className={pub.labMembers.includes(author) ? 'font-medium text-ink' : undefined}>{author}</span>
+      <span className={pub.labMembers.includes(author) ? 'font-medium tb:font-semibold text-ink' : undefined}>{author}</span>
       {index < authors.length - 1 ? ', ' : ''}
     </React.Fragment>
   ));
@@ -291,17 +291,17 @@ export default function PublicationFilter({ publications, lang = 'en' }: Props) 
 
       <div className="space-y-14">
         {publicationsByYear.map(([year, entries]) => (
-          <section key={year} aria-labelledby={`publications-year-${year}`} className="grid gap-5 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-8">
+          <section key={year} aria-labelledby={`publications-year-${year}`} className="grid gap-5 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-8 tb:block">
             <h2 id={`publications-year-${year}`} className="font-display text-2xl font-semibold text-ink scroll-mt-24">{year}</h2>
-            <ol className="min-w-0 border-t border-line divide-y divide-line">
+            <ol className="min-w-0 border-t border-line divide-y divide-line tb:border-t-0 tb:divide-y-0">
               {entries.map((pub) => {
                 const id = publicationId(pub);
                 const visibleAuthors = pub.authors.slice(0, MAX_VISIBLE_AUTHORS);
                 const doiUrl = pub.doi ? (/^https?:\/\//i.test(pub.doi) ? pub.doi : `https://doi.org/${pub.doi}`) : null;
                 const feedback = copyFeedback?.id === id ? copyFeedback.status : null;
                 return (
-                  <li key={id} className="py-6">
-                    <article className="space-y-2.5" data-publication-kind={pub.kind ?? 'journal'}>
+                  <li key={id} className="py-6 tb:py-3">
+                    <article className="space-y-2.5 tb:space-y-0.5" data-publication-kind={pub.kind ?? 'journal'}>
                       <p className="text-sm text-ink-soft leading-relaxed" lang="en">
                         {authorNames(pub, visibleAuthors)}
                         {pub.authors.length > MAX_VISIBLE_AUTHORS && <span> … et al.</span>}

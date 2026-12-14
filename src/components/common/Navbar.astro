@@ -28,7 +28,7 @@ const pill = SITE_THEME === 'f';
     <a href={localePath(lang, '/')} class="flex items-center gap-3 group min-w-0">
       <img src="/assets/logo-mark.png" alt="" class="w-8 h-8 shrink-0" />
       <div class="min-w-0">
-        <div class="font-display font-semibold text-ink tb:text-lab-700 tb:font-bold tb:text-lg tb:leading-tight text-base leading-tight truncate">
+        <div class="font-display font-semibold text-ink tb:text-lab-700 sm:tb:text-xl text-base leading-tight truncate">
           Connectome Lab
         </div>
         <div class="text-xs text-ink-faint truncate">
@@ -45,7 +45,7 @@ const pill = SITE_THEME === 'f';
           <a
             href={item.href}
             aria-current={isActive ? 'page' : undefined}
-            class={`px-3 py-2 rounded-lg text-sm transition-colors ${
+            class={`px-3 py-2 rounded-lg text-sm tb:font-medium transition-colors ${
               isActive
                 ? 'text-lab-800 underline underline-offset-4 font-semibold'
                 : 'text-ink-soft hover:text-ink'
