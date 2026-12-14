@@ -207,7 +207,7 @@ certificate state at any time.
 ## Contact
 
 - **PI**: Prof. Jiook Cha (차지욱) — `connectome@snu.ac.kr` · +82-2-880-8618
-- **Lab**: Office M512, Building 16, Seoul National University
+- **Lab**: Office M509, Building 16, Seoul National University
 - © 2026 SNU Connectome Lab. All rights reserved.
 
 Editorial corrections on Radar and Ideas use `editorialNote` (date, English/Korean scope);

@@ -21,7 +21,7 @@ export const ui = {
     'footer.researchRadar': 'Research Radar',
     'footer.affiliations':
       'Department of Psychology · Interdisciplinary Program in AI (IPAI) · Department of Brain & Cognitive Sciences',
-    'footer.address': 'Office M512, Building 16<br />Seoul National University<br />1 Gwanak-ro, Gwanak-gu, Seoul',
+    'footer.address': 'Office M509, Building 16<br />Seoul National University<br />1 Gwanak-ro, Gwanak-gu, Seoul',
     'footer.backToTop': 'Back to top',
 
     // Home
@@ -256,7 +256,7 @@ export const ui = {
     'footer.ideaLab': 'AI 아이디어 랩',
     'footer.researchRadar': '리서치 레이더',
     'footer.affiliations': '심리학과 · 협동과정 인공지능전공(IPAI) · 뇌인지과학과',
-    'footer.address': '서울특별시 관악구 관악로 1<br />서울대학교 16동 M512호',
+    'footer.address': '서울특별시 관악구 관악로 1<br />서울대학교 16동 M509호',
     'footer.backToTop': '맨 위로',
 
     // Home
