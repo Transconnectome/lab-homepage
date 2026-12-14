@@ -113,6 +113,7 @@ EXCLUDED_TYPES = {
     "erratum",                # corrections
     "paratext",
     "dataset",
+    "software",               # code/result deposits (Zenodo), not publications
     "supplementary-materials",
     "dissertation",           # PhD thesis (Stony Brook)
     "retraction",
@@ -295,17 +296,21 @@ def fetch_all_openalex_works():
     if cache and os.path.exists(cache):
         print(f"[*] loading works from cache: {cache}")
         return json.load(open(cache, encoding="utf-8"))
-    results, cursor = [], "*"
-    while cursor:
-        url = f"{OPENALEX_BASE}&cursor={urllib.parse.quote(cursor)}"
+    # Page-number paging, not cursor paging: since late 2026 OpenAlex answers
+    # 401 "API key required for cursor paging" past the first page, while
+    # page=N still works without a key (up to 10,000 results; the lab has ~150).
+    results, page_no = [], 1
+    while True:
+        url = f"{OPENALEX_BASE}&page={page_no}"
         req = urllib.request.Request(url, headers=USER_AGENT)
         with urllib.request.urlopen(req, timeout=30) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         page = data.get("results", [])
         results.extend(page)
-        cursor = data.get("meta", {}).get("next_cursor")
-        if not page:
+        total = data.get("meta", {}).get("count") or 0
+        if not page or len(results) >= total:
             break
+        page_no += 1
         print(f"[*] fetched {len(results)} works so far...")
     if cache:
         json.dump(results, open(cache, "w", encoding="utf-8"))
