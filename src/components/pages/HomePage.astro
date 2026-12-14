@@ -153,13 +153,13 @@ const pageTitle = lang === 'ko' ? '서울대학교 커넥톰 연구실 | SNU Con
 
   <section id="latest" class:list={['border-y tb:border-y-0', f ? 'border-line-subtle' : 'border-line bg-white/40']} aria-labelledby="latest-title">
     <div class="section-shell py-10 sm:py-14">
-      <div class="flex flex-wrap items-baseline justify-between gap-4 mb-10">
+      <div class="flex flex-wrap items-baseline justify-between gap-4 mb-10 tb:mb-6 tb:border-b-2 tb:border-oxblood tb:pb-2">
         <h2 id="latest-title" class="min-w-0 font-display text-3xl sm:text-4xl font-semibold">{t('home.currentTitle')}</h2>
         {news[0] && <p class="text-sm text-ink-faint">{t('home.updated')} <time class="font-mono ml-2" datetime={news[0].data.date}>{news[0].data.date}</time></p>}
       </div>
       <div class:list={['grid grid-cols-1 md:grid-cols-[1.35fr_1fr]', f ? 'gap-6 lg:gap-8' : 'gap-12 lg:gap-20']}>
         <div class:list={[f && 'panel']}>
-          <div class:list={['flex flex-wrap items-baseline justify-between gap-4 pb-4 border-b', f ? 'border-line' : 'border-ink']}>
+          <div class:list={['flex flex-wrap items-baseline justify-between gap-4 pb-4 border-b', f || SITE_THEME === 'b' ? 'border-line' : 'border-ink']}>
             <h3 class="text-lg font-semibold">{t('home.newsHeading')}</h3>
             <a href={localePath(lang, '/news')} class="text-link text-sm">{t('home.allNews')}</a>
           </div>
@@ -173,7 +173,7 @@ const pageTitle = lang === 'ko' ? '서울대학교 커넥톰 연구실 | SNU Con
           </ul>
         </div>
         <div class:list={[f && 'panel']}>
-          <div class:list={['flex flex-wrap items-baseline justify-between gap-4 pb-4 border-b', f ? 'border-line' : 'border-ink']}>
+          <div class:list={['flex flex-wrap items-baseline justify-between gap-4 pb-4 border-b', f || SITE_THEME === 'b' ? 'border-line' : 'border-ink']}>
             <h3 class="text-lg font-semibold">{t('home.publicationsHeading')}</h3>
             <a href={localePath(lang, '/publications')} class="text-link text-sm">{t('home.allPubs')}</a>
           </div>

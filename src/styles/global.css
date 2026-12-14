@@ -1111,6 +1111,13 @@
   color: rgb(var(--c-oxblood));
 }
 
+/* Titles of list items (news, radar, ideas, members) are h2 in the markup
+   but sit one step below a section heading. */
+[data-theme="b"] main h2.leading-snug {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
 [data-theme="b"] main h3.font-display,
 [data-theme="b"] main .font-display:is(a, summary, span) {
   font-size: 1.25rem;
@@ -1168,6 +1175,10 @@
   border-radius: 6px;
   border-color: rgb(var(--c-oxblood-muted));
   background-color: white;
+}
+
+[data-theme="b"] :is(input, select).form-field {
+  height: 2.75rem;
 }
 
 [data-theme="b"] .form-field::placeholder {

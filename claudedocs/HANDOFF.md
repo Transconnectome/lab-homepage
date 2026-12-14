@@ -15,16 +15,23 @@
 - 소식 4건: KHBM 포스터상, Nature Communications 승인, Imaging Neuroscience, AAAI-27.
 - 연구실 중심: "차지욱 교수의 연구관"류 CTA·절을 연구실 관점으로 바꾸고, 홈 첫 문단의 PI 이름과 초록 PDF 링크를 뺐다.
 - 디자인 주간 교대(`f5b0d3b`, `15e8f18`): 빌드 날짜로 `<html data-theme>`을 정한다. 2026-12-07(월) 00:00 KST 주는 F, 다음 주(12/14)부터 E→F→… 정본은 `src/lib/theme.mjs`. 색은 `src/styles/global.css`의 CSS 변수 두 블록, 그 밖의 마크업 차이는 `Navbar.astro`·`HomePage.astro`의 테마 분기.
-  - 저장소 변수 `SITE_THEME`=`e`|`f`이면 그 디자인으로 고정, 비우면 교대, 다른 값이면 빌드 실패. `deploy.yml`·`research-radar.yml`이 읽는다.
+  - 저장소 변수 `SITE_THEME`=`e`|`f`이면 그 디자인으로 고정, 비우면 교대, 다른 값이면 빌드 실패. `b`(서울대 파랑, 아래 절)는 고정으로만 쓸 수 있고 주간 교대에는 없다. `deploy.yml`·`research-radar.yml`이 읽는다.
   - 배포: 매일 00:00 KST(`0 15 * * *`) + 월요일 00:30 KST 보조 빌드(`30 15 * * 0`).
 - 동문 카드 중복 줄 제거(`d53c30e`): 동문 12명이 직함과 소속에 같은 현재 소속을 갖고 있어 두 번 찍히던 것을 `MemberGrid.tsx`에서 한 번만 보여 준다. 데이터는 그대로다.
 
 ### 검증
 
-- `npm test`(교대 경계·고정·잘못된 값·색 블록 동결 검사 포함), `npm run build`, `npm run test:site`(모든 페이지 `data-theme` 일치) 통과. CI `check.yml`은 `theme: [e, f]` 두 벌로 돈다.
+- `npm test`(교대 경계·고정·잘못된 값·색 블록 동결 검사 포함), `npm run build`, `npm run test:site`(모든 페이지 `data-theme` 일치) 통과. CI `check.yml`은 `theme: [e, f, b]` 세 벌로 돈다.
 - 12경로 × 2폭 48쌍 픽셀 비교: E = 기존 운영 디자인+새 내용, F = 이전 F 브랜치와 동일.
 - 운영 www.connectomelab.com에서 `data-theme="f"`·새 내용·동문 카드 한 줄 표시를 확인했다.
 - 확인하지 못한 것: 12/14(월) 첫 빌드에서 E로 실제로 바뀌는지는 그날 확인해야 한다.
+
+### 디자인 B: 서울대 파랑 (2026-12-14, 브랜치 `design/snu-blue-clean`, 운영 미반영)
+
+- 사용자 요청: phontron.com/publications처럼 깔끔하게, 서울대를 떠올리게 하는 파란색, 최대 가독성, 글꼴·크기도 그 사이트를 기준으로.
+- 글꼴은 시스템 sans + 한글 Pretendard, 본문 16px·행간 1.6(한글 1.7), 제목 32/24/20px, 폭 900px. 기본 파랑 `#1B3B86`은 snu.ac.kr CSS에서 가장 많이 쓰는 값이다(공식 UI 색 `#0F0F70`은 화면에서 검정에 가까워 쓰지 않음).
+- 정의는 `global.css`의 `:root[data-theme="b"]`와 파일 끝 theme B 절. 마크업 차이는 Tailwind `tb:` 변형으로만 넣는다.
+- 배포하려면 main에 병합한 뒤 저장소 변수 `SITE_THEME=b`를 설정한다. 사용자의 배포 승인이 먼저다. `og-homepage.png`는 아직 이전 디자인이다.
 
 ### 남은 일
 

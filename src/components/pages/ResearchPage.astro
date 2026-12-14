@@ -7,6 +7,7 @@ import { getCollection, render } from 'astro:content';
 import { useTranslations, localePath, type Lang } from '../../i18n/ui';
 import { renderInlineLinks } from '../../utils/inlineLinks';
 import ResearchInvitation from '../home/ResearchInvitation.astro';
+import { SITE_THEME } from '../../lib/theme.mjs';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
@@ -53,7 +54,7 @@ const pageTitle = lang === 'ko' ? '연구 | 서울대학교 커넥톰 연구실'
           <article id={anchor} aria-labelledby={`${anchor}-title`} class="border-t border-ink pt-8 grid lg:grid-cols-[15rem_minmax(0,1fr)] gap-8 lg:gap-12">
             <header class="space-y-4 min-w-0">
               <p class="text-sm text-lab-800" aria-hidden="true">{String(index + 1).padStart(2, '0')}</p>
-              <h2 id={`${anchor}-title`} class="font-display text-2xl font-semibold">{item.data.title}</h2>
+              <h2 id={`${anchor}-title`} class="font-display text-2xl font-semibold">{SITE_THEME === 'b' ? item.data.title.replace('Neuro-X', 'Neuro\u2011X') : item.data.title}</h2>
               <p class="text-sm text-ink-faint" lang={lang === 'ko' ? 'en' : 'ko'}>{item.data.titleKo}</p>
               <p class="text-base font-medium text-lab-800">{item.data.question}</p>
             </header>

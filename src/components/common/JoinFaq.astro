@@ -87,7 +87,7 @@ const inlineParts = (text: string) => text.split(/(\*\*[^*]+\*\*)/g);
 ---
 
 <section id="faq" aria-labelledby="faq-title" class="space-y-6">
-  <h2 id="faq-title" class="font-display text-2xl font-semibold text-ink">{t('join.faqTitle')}</h2>
+  <h2 id="faq-title" class="ruled font-display text-2xl font-semibold text-ink">{t('join.faqTitle')}</h2>
   {groups.map((group) => (
   <div class="space-y-2">
     <h3 class="text-sm font-semibold text-ink-soft">{group.title}</h3>
