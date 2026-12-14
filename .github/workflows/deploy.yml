@@ -26,7 +26,7 @@ jobs:
     name: Test and build
     runs-on: ubuntu-latest
     # The look rotates weekly by build date (src/lib/theme.mjs). Setting the
-    # repository variable SITE_THEME to e or f pins one look; unset or empty
+    # repository variable SITE_THEME to e, f or b pins one look; unset or empty
     # = rotate; any other value fails the build. research-radar.yml reads the
     # same variable.
     env:

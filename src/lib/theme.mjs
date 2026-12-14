@@ -8,10 +8,14 @@
 // Weeks are counted from a fixed Monday rather than by ISO week number: years
 // with 53 ISO weeks would otherwise show the same look two weeks running.
 //
-// SITE_THEME=e or SITE_THEME=f pins one look (local preview, CI, or a
-// repository variable that pauses the rotation). An empty value means "rotate".
+// A third look is available but does not take part in the rotation:
+//   "b"  SNU blue (white page, sky hero, sans type, one narrow column)
+//
+// SITE_THEME=e, f or b pins one look (local preview, CI, or a repository
+// variable that pauses the rotation). An empty value means "rotate".
 
 export const THEMES = ['f', 'e'];
+export const PINNABLE = [...THEMES, 'b'];
 
 // Monday 2026-12-07 00:00 KST (UTC+9, no daylight saving) = 2026-12-06 15:00 UTC.
 export const EPOCH_UTC_MS = Date.UTC(2026, 11, 6, 15, 0, 0);
@@ -26,8 +30,8 @@ export function themeForDate(date, themes = THEMES) {
 export function resolveTheme(env = process.env, now = new Date()) {
   const pinned = (env.SITE_THEME ?? '').trim().toLowerCase();
   if (pinned) {
-    if (!THEMES.includes(pinned)) {
-      throw new Error(`SITE_THEME must be one of ${THEMES.join(', ')} or empty; got "${env.SITE_THEME}"`);
+    if (!PINNABLE.includes(pinned)) {
+      throw new Error(`SITE_THEME must be one of ${PINNABLE.join(', ')} or empty; got "${env.SITE_THEME}"`);
     }
     return pinned;
   }

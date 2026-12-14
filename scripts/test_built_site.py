@@ -83,8 +83,8 @@ def main():
             # Weekly design rotation: every page carries the same look, and a
             # pinned SITE_THEME must be the look that was built.
             expected_theme = os.environ.get("SITE_THEME", "").strip().lower()
-            if page.theme not in ("e", "f") or (expected_theme and page.theme != expected_theme):
-                failures.append(f"{url_path}: data-theme={page.theme!r}, expected {expected_theme or 'e or f'}")
+            if page.theme not in ("e", "f", "b") or (expected_theme and page.theme != expected_theme):
+                failures.append(f"{url_path}: data-theme={page.theme!r}, expected {expected_theme or 'e, f or b'}")
             if page.language != lang or page.h1s != 1:
                 failures.append(f"{url_path}: language={page.language}, h1 count={page.h1s}")
             if (page.canonical or "").rstrip("/") != (SITE + url_path).rstrip("/"):

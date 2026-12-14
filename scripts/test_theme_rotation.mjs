@@ -1,6 +1,6 @@
 // Checks the weekly design rotation in src/lib/theme.mjs.
 import assert from 'node:assert/strict';
-import { THEMES, EPOCH_UTC_MS, themeForDate, resolveTheme } from '../src/lib/theme.mjs';
+import { THEMES, PINNABLE, EPOCH_UTC_MS, themeForDate, resolveTheme } from '../src/lib/theme.mjs';
 
 const at = (iso) => new Date(iso);
 
@@ -41,7 +41,10 @@ assert.equal(resolveTheme({ SITE_THEME: '' }, monday), 'e');
 assert.equal(resolveTheme({}, monday), 'e');
 assert.throws(() => resolveTheme({ SITE_THEME: 'g' }, monday), /SITE_THEME/);
 
+// B is pinned only; it never enters the weekly rotation by itself.
+assert.equal(resolveTheme({ SITE_THEME: 'b' }, monday), 'b');
 assert.deepEqual([...THEMES].sort(), ['e', 'f']);
+assert.deepEqual([...PINNABLE].sort(), ['b', 'e', 'f']);
 console.log('theme rotation: all checks passed');
 
 // The two colour blocks in global.css are the whole design difference in
@@ -71,3 +74,25 @@ const FROZEN = {
 assert.deepEqual(block(':root'), FROZEN.e);
 assert.deepEqual(block(':root[data-theme="f"]'), FROZEN.f);
 console.log('theme colour blocks: E and F palettes unchanged');
+
+// Theme B: WCAG AA (4.5:1) for every text colour on every surface it sits on.
+const b = block(':root[data-theme="b"]');
+assert.deepEqual(Object.keys(b).sort(), Object.keys(FROZEN.e).sort(), 'theme B must define every colour token');
+const luminance = (hex) => [1, 3, 5]
+  .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+  .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+  .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+const contrast = (one, two) => {
+  const [hi, lo] = [luminance(one), luminance(two)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+for (const text of ['ink', 'ink-soft', 'ink-faint', 'lab-600', 'lab-700', 'lab-800', 'lab-900', 'oxblood', 'oxblood-light', 'oxblood-muted']) {
+  for (const surface of ['paper', 'surface', 'surface-subtle', 'wash']) {
+    const ratio = contrast(b[text], b[surface]);
+    assert.ok(ratio >= 4.5, `theme B ${text} on ${surface}: ${ratio.toFixed(2)}:1`);
+  }
+}
+for (const fill of ['lab-700', 'lab-900', 'oxblood']) {
+  assert.ok(contrast('#FFFFFF', b[fill]) >= 4.5, `white on ${fill}`);
+}
+console.log('theme B: all text pairs at least 4.5:1');

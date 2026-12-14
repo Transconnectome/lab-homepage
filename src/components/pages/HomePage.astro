@@ -33,8 +33,8 @@ const pageTitle = lang === 'ko' ? '서울대학교 커넥톰 연구실 | SNU Con
 ---
 
 <BaseLayout lang={lang} title={pageTitle} description={t('home.metaDesc')}>
-  <section id="introduction" class="section-shell pt-10 pb-12 sm:pt-14 sm:pb-16" aria-labelledby="home-title">
-    <div class="grid lg:grid-cols-[1.2fr_0.9fr] gap-12 lg:gap-16 items-center">
+  <section id="introduction" class="sky-band section-shell pt-10 pb-12 sm:pt-14 sm:pb-16" aria-labelledby="home-title">
+    <div class="grid lg:grid-cols-[1.2fr_0.9fr] gap-12 lg:gap-16 items-center tb:items-start">
       <div class="space-y-7 min-w-0">
         <p class={f ? 'badge-pill' : 'eyebrow'}>{t('home.eyebrow')}</p>
         <h1 id="home-title" class:list={['font-display text-[2rem] sm:text-[2.75rem] text-ink', f ? 'xl:text-[3.25rem] font-medium leading-[1.3] tracking-[-0.02em]' : 'xl:text-[3.125rem] font-semibold leading-[1.4]']}>
@@ -49,8 +49,8 @@ const pageTitle = lang === 'ko' ? '서울대학교 커넥톰 연구실 | SNU Con
             <a href={localePath(lang, '/join')} class="text-link text-sm">{t('home.joinCta')}</a>
           </nav>
         ) : (
-          <nav class="flex flex-wrap gap-x-6 gap-y-3" aria-label={lang === 'ko' ? '연구실 알아보기' : 'Explore the lab'}>
-            <a href="#research-questions" class="text-link">{t('home.exploreCta')}</a>
+          <nav class="flex flex-wrap gap-x-6 gap-y-3 items-center" aria-label={lang === 'ko' ? '연구실 알아보기' : 'Explore the lab'}>
+            <a href="#research-questions" class="text-link tb-button">{t('home.exploreCta')}</a>
             <a href={localePath(lang, '/publications')} class="text-link">{t('home.allPubs')}</a>
             <a href={localePath(lang, '/join')} class="text-link">{t('home.joinCta')}</a>
           </nav>
@@ -77,12 +77,12 @@ const pageTitle = lang === 'ko' ? '서울대학교 커넥톰 연구실 | SNU Con
     </div>
   </section>
 
-  <section id="inquiry" class:list={['border-y', f ? 'border-line-subtle' : 'border-line']} aria-labelledby="inquiry-title">
-    <div class="section-shell py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-7 lg:gap-x-20">
+  <section id="inquiry" class:list={['border-y tb:border-y-0', f ? 'border-line-subtle' : 'border-line']} aria-labelledby="inquiry-title">
+    <div class="section-shell py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] tb:grid-cols-1 gap-7 lg:gap-x-20">
       <div class="space-y-6">
         <div class="space-y-5">
           <p class="eyebrow">{t('home.inquiryEyebrow')}</p>
-          <h2 id="inquiry-title" class="font-display text-3xl sm:text-4xl font-semibold">{t('home.inquiryTitle')}</h2>
+          <h2 id="inquiry-title" class="ruled font-display text-3xl sm:text-4xl font-semibold">{t('home.inquiryTitle')}</h2>
           <p class="text-base text-ink-soft leading-relaxed">{t('home.connectionDesc')}</p>
         </div>
         <details class="border-t border-line pt-5">
@@ -110,7 +110,7 @@ const pageTitle = lang === 'ko' ? '서울대학교 커넥톰 연구실 | SNU Con
           ))}
         </ol>
       </nav>
-        <details class="border-t border-line pt-5 mt-2 lg:col-start-2">
+        <details class="border-t border-line pt-5 mt-2 lg:col-start-2 tb:col-start-auto">
           <summary id="perspective-title" class="text-link text-sm cursor-pointer">{lang === 'ko' ? '오늘 살펴볼 연구 질문' : 'A research question for today'}</summary>
           <p class="text-xs text-ink-faint mt-4 mb-3">{lang === 'ko' ? '네 연구 질문 중 하나를 골라 읽어보세요.' : 'Choose one of our four research questions.'}</p>
           <div id="perspective-controls" class="flex flex-wrap gap-2" aria-label={lang === 'ko' ? '연구 질문 선택' : 'Choose a research question'}>
@@ -128,8 +128,8 @@ const pageTitle = lang === 'ko' ? '서울대학교 커넥톰 연구실 | SNU Con
   <ResearchStories lang={lang} />
 
   <section id="people" class="section-shell py-10 sm:py-14" aria-labelledby="people-title">
-    <div class="grid md:grid-cols-[0.9fr_1.1fr] gap-6 md:gap-16 mb-10">
-      <h2 id="people-title" class="font-display text-3xl sm:text-4xl font-semibold">{t('home.peopleTitle')}</h2>
+    <div class="grid md:grid-cols-[0.9fr_1.1fr] tb:grid-cols-1 gap-6 md:gap-16 tb:gap-6 mb-10">
+      <h2 id="people-title" class="ruled font-display text-3xl sm:text-4xl font-semibold">{t('home.peopleTitle')}</h2>
       <div class="space-y-5">
         <p class="text-base text-ink-soft leading-relaxed">{t('home.peopleDesc')}</p>
         <details><summary class="text-link cursor-pointer">{lang === 'ko' ? 'AI와 함께 연구한다는 것' : 'Working with AI'}</summary><p class="text-base text-ink-soft leading-relaxed pt-3">{t('home.peopleAi')}</p></details>
@@ -151,7 +151,7 @@ const pageTitle = lang === 'ko' ? '서울대학교 커넥톰 연구실 | SNU Con
     </p>
   </section>
 
-  <section id="latest" class:list={['border-y', f ? 'border-line-subtle' : 'border-line bg-white/40']} aria-labelledby="latest-title">
+  <section id="latest" class:list={['border-y tb:border-y-0', f ? 'border-line-subtle' : 'border-line bg-white/40']} aria-labelledby="latest-title">
     <div class="section-shell py-10 sm:py-14">
       <div class="flex flex-wrap items-baseline justify-between gap-4 mb-10">
         <h2 id="latest-title" class="min-w-0 font-display text-3xl sm:text-4xl font-semibold">{t('home.currentTitle')}</h2>
@@ -218,6 +218,7 @@ const pageTitle = lang === 'ko' ? '서울대학교 커넥톰 연구실 | SNU Con
   <style is:global>
     .perspective-choice { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border: 1px solid #d6d3d1; background: transparent; color: rgb(var(--c-oxblood)); font: inherit; cursor: pointer; }
     [data-theme="f"] .perspective-choice { border-radius: 9999px; border-color: rgb(var(--c-line)); }
+    [data-theme="b"] .perspective-choice { border-radius: 6px; border-color: rgb(var(--c-line)); }
     .perspective-choice[aria-pressed="true"] { background: rgb(var(--c-oxblood)); color: white; border-color: rgb(var(--c-oxblood)); }
     .perspective-choice:hover { text-decoration: underline; }
     .perspective-choice:focus-visible { outline: 3px solid rgb(var(--c-oxblood)); outline-offset: 3px; }

@@ -38,7 +38,8 @@
 }
 
 /* =============================================================================
-   Weekly design rotation — two looks, one content set.
+   Design looks — one content set. E and F rotate weekly; B is pinned with
+   SITE_THEME=b.
 
    <html data-theme> is set at build time by src/lib/theme.mjs: "e" is the
    Option E editorial look (warm paper, oxblood, cyan links), "f" is Option F
@@ -74,6 +75,11 @@
   --c-oxblood-light: 158 36 36; /* #9E2424 */
   --c-oxblood-muted: 163 56 56; /* #A33838 */
   --c-oxblood-soft: 242 239 233; /* #F2EFE9 */
+  --font-display: 'MaruBuri', 'Newsreader', 'Hahmlet', 'Noto Serif KR', Georgia, serif;
+  --text-xs: 0.75rem;
+  --leading-xs: 1rem;
+  --text-sm: 0.875rem;
+  --leading-sm: 1.25rem;
   --font-sans: 'Pretendard Variable', Pretendard, 'Noto Sans KR', system-ui, -apple-system, sans-serif;
   --shadow-soft: 0 0 #0000;
   --shadow-lift: 0 0 #0000;
@@ -108,6 +114,47 @@
   --shadow-soft: 0 4px 16px -2px rgba(29, 28, 26, 0.03), 0 16px 40px -4px rgba(29, 28, 26, 0.05);
   --shadow-lift: 0 8px 24px -2px rgba(29, 28, 26, 0.04), 0 24px 60px -4px rgba(154, 119, 82, 0.12);
   --radius-card: 20px;
+}
+
+/* Theme B "SNU blue": white page, pale sky hero, one blue for headings, rules
+   and links, sans type throughout. #1B3B86 is the blue www.snu.ac.kr uses on
+   screen (the print value of SNU Blue, RGB 15/15/112, reads as black at text
+   sizes). Every text pair is at least 4.5:1 on white and on the sky band;
+   scripts/test_theme_rotation.mjs checks this. Component rules for this theme
+   are at the end of the file. */
+:root[data-theme="b"] {
+  --c-paper: 255 255 255; /* #FFFFFF */
+  --c-ink: 27 32 43; /* #1B202B */
+  --c-ink-soft: 58 66 82; /* #3A4252 */
+  --c-ink-faint: 84 94 113; /* #545E71 */
+  --c-lab-50: 237 244 253; /* #EDF4FD */
+  --c-lab-100: 211 227 250; /* #D3E3FA */
+  --c-lab-600: 38 97 194; /* #2661C2 */
+  --c-lab-700: 27 59 134; /* #1B3B86 */
+  --c-lab-800: 29 84 176; /* #1D54B0 */
+  --c-lab-900: 23 52 115; /* #173473 */
+  --c-camel: 38 97 194; /* #2661C2 */
+  --c-camel-dark: 29 84 176; /* #1D54B0 */
+  --c-camel-deep: 23 52 115; /* #173473 */
+  --c-camel-soft: 237 244 253; /* #EDF4FD */
+  --c-surface: 255 255 255; /* #FFFFFF */
+  --c-surface-subtle: 247 250 254; /* #F7FAFE */
+  --c-line: 217 225 237; /* #D9E1ED */
+  --c-line-subtle: 232 238 246; /* #E8EEF6 */
+  --c-wash: 237 244 253; /* #EDF4FD */
+  --c-oxblood: 27 59 134; /* #1B3B86 */
+  --c-oxblood-light: 29 84 176; /* #1D54B0 */
+  --c-oxblood-muted: 70 104 168; /* #4668A8 */
+  --c-oxblood-soft: 237 244 253; /* #EDF4FD */
+  --font-sans: 'Pretendard Variable', Pretendard, 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-sans);
+  --text-xs: 0.8125rem;
+  --leading-xs: 1.25rem;
+  --text-sm: 0.9375rem;
+  --leading-sm: 1.5rem;
+  --shadow-soft: 0 0 #0000;
+  --shadow-lift: 0 0 #0000;
+  --radius-card: 8px;
 }
 
 @layer base {
@@ -1008,4 +1055,116 @@
   font-family: 'Newsreader', 'MaruBuri', Georgia, serif;
   font-style: italic;
   font-weight: 400;
+}
+
+/* =============================================================================
+   Theme B (SNU blue) component rules. Readability first: 17px base text, one
+   narrow column shared by header, page and footer, and a blue rule as the only
+   section marker.
+   ========================================================================== */
+html[data-theme="b"] {
+  font-size: 106.25%; /* 17px at the browser default; still follows user zoom */
+}
+
+[data-theme="b"] .section-shell,
+[data-theme="b"] .site-bar {
+  max-width: 60rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+[data-theme="b"] :is(h1, h2) {
+  color: rgb(var(--c-oxblood));
+  font-weight: 700;
+}
+
+[data-theme="b"] :is(h1, h2, h3):lang(en) {
+  letter-spacing: -0.015em;
+}
+
+/* Section rules: `border-ink` marks the start of a section on every page. */
+[data-theme="b"] .border-ink {
+  border-color: rgb(var(--c-oxblood));
+}
+
+[data-theme="b"] .border-t.border-ink {
+  border-top-width: 2px;
+}
+
+[data-theme="b"] .border-b.border-ink {
+  border-bottom-width: 2px;
+}
+
+[data-theme="b"] .eyebrow {
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+[data-theme="b"] .form-field {
+  border-radius: 6px;
+  border-color: rgb(var(--c-oxblood-muted));
+  background-color: white;
+}
+
+[data-theme="b"] .font-mono {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="b"] .prose {
+  --tw-prose-body: rgb(var(--c-ink-soft));
+  --tw-prose-headings: rgb(var(--c-ink));
+  --tw-prose-bold: rgb(var(--c-ink));
+  --tw-prose-links: rgb(var(--c-lab-800));
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+/* Paper titles are the links people come for, so they carry the link colour. */
+[data-theme="b"] [data-publication-kind] h3 a {
+  color: rgb(var(--c-lab-800));
+}
+
+/* Full-bleed sky band behind the home hero, without an extra wrapper. */
+[data-theme="b"] .sky-band {
+  background-color: rgb(var(--c-wash));
+  box-shadow: 0 0 0 100vmax rgb(var(--c-wash));
+  clip-path: inset(0 -100vmax);
+}
+
+[data-theme="b"] h2.ruled {
+  border-bottom: 2px solid rgb(var(--c-oxblood));
+  padding-bottom: 0.5rem;
+}
+
+[data-theme="b"] main :is(h1, h2).font-display {
+  line-height: 1.35;
+}
+
+[data-theme="b"] main h2.font-display {
+  font-size: 1.625rem;
+}
+
+[data-theme="b"] .tb-button {
+  display: inline-flex;
+  border-radius: 6px;
+  background-color: rgb(var(--c-lab-700));
+  color: white;
+  padding: 0.625rem 1.25rem;
+  text-decoration: none;
+}
+
+[data-theme="b"] .tb-button:hover {
+  background-color: rgb(var(--c-lab-900));
+}
+
+/* Astro islands are display: contents, so the parent's vertical rhythm skips
+   them and the filter bar touches the text above it. */
+[data-theme="b"] .section-shell astro-island {
+  display: block;
+}
+
+[data-theme="b"] .form-field::placeholder {
+  color: rgb(var(--c-ink-faint));
 }

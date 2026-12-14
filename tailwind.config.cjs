@@ -1,4 +1,5 @@
 /** @type {import('tailwindcss').Config} */
+const plugin = require('tailwindcss/plugin');
 const c = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
 
 module.exports = {
@@ -58,11 +59,18 @@ module.exports = {
         soft: 'var(--shadow-soft)',
         lift: 'var(--shadow-lift)',
       },
+      // Tailwind's own sizes in themes E and F; theme B raises the two small
+      // ones for readability.
+      fontSize: {
+        xs: ['var(--text-xs)', { lineHeight: 'var(--leading-xs)' }],
+        sm: ['var(--text-sm)', { lineHeight: 'var(--leading-sm)' }],
+      },
       fontFamily: {
         // Display resolves per glyph: MaruBuri's @font-face (global.css) is
         // limited to Hangul unicode-ranges, so Hangul lands on MaruBuri while
         // Latin skips straight to Newsreader / Hahmlet.
-        display: ['MaruBuri', 'Newsreader', 'Hahmlet', 'Noto Serif KR', 'Georgia', 'serif'],
+        // Theme B sets headings in the sans face instead.
+        display: ['var(--font-display)'],
         serif: ['Newsreader', 'MaruBuri', 'Hahmlet', 'Georgia', 'serif'],
         // Theme F puts Plus Jakarta Sans first for Latin; Hangul falls through
         // to Pretendard in both themes.
@@ -71,5 +79,10 @@ module.exports = {
       },
     },
   },
-  plugins: [require('@tailwindcss/typography'), require('tailwindcss-animate')],
+  plugins: [
+    require('@tailwindcss/typography'),
+    require('tailwindcss-animate'),
+    // `tb:` applies a utility only in theme B (SNU blue).
+    plugin(({ addVariant }) => addVariant('tb', '[data-theme="b"] &')),
+  ],
 };
