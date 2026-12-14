@@ -1,0 +1,26 @@
+{
+  "title": "Decoding Phenotypes: A Framework for Fusing Genomic Language Models and Neuroimaging",
+  "authors": [
+    "Tianli Tao",
+    "Ziyang Wang",
+    "Emma Robinson",
+    "Rachel Sparks"
+  ],
+  "publishedDate": "2026-08-09",
+  "source": "arXiv (2026-08)",
+  "topic": "Gene & Brain",
+  "url": "https://arxiv.org/abs/2608.08926v1",
+  "summaryPoints": [
+    "Neuroimaging and genetic testing are two important clinical references for nervous system diseases, offering complementary diagnostic information.",
+    "However, integrating genomic and neuroimaging data for precise disease diagnosis is challenging due to cross-modality heterogeneity.",
+    "Existing imaging-genetics approaches mainly encode genetic information as hard-coded labels, which lose the local sequence context around disease-associated variants."
+  ],
+  "significance": "Automatically extracted from the abstract (no LLM analysis available).",
+  "labRelevance": "Matched by keyword to the lab's research areas.",
+  "modality": [
+    "Genomics"
+  ],
+  "badge": "Emerging Paper",
+  "generatedBy": "extractive-fallback",
+  "labRelevanceScore": null
+}

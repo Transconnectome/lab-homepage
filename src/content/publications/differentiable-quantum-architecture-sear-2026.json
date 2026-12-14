@@ -1,0 +1,26 @@
+{
+  "title": "Differentiable Quantum Architecture Search with Quantum Transfer Learning for Brain Foundation Model",
+  "authors": [
+    "Junghoon Park",
+    "Taeyang Lee",
+    "Kyumin Lee",
+    "Anna Jung",
+    "YeongHyeon Park",
+    "Jiook Cha"
+  ],
+  "venue": "arXiv",
+  "year": 2026,
+  "doi": "10.48550/arxiv.2612.10250",
+  "url": "https://doi.org/10.48550/arxiv.2612.10250",
+  "tags": [
+    "AI & Foundation Models",
+    "Quantum ML"
+  ],
+  "featured": false,
+  "labMembers": [
+    "Junghoon Park",
+    "Taeyang Lee",
+    "Jiook Cha"
+  ],
+  "kind": "preprint"
+}
