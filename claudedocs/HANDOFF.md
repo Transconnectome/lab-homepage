@@ -26,16 +26,16 @@
 - 운영 www.connectomelab.com에서 `data-theme="f"`·새 내용·동문 카드 한 줄 표시를 확인했다.
 - 확인하지 못한 것: 12/14(월) 첫 빌드에서 E로 실제로 바뀌는지는 그날 확인해야 한다.
 
-### 디자인 B: 서울대 파랑 (2026-12-14, 브랜치 `design/snu-blue-clean`, 운영 미반영)
+### 디자인 B: 서울대 파랑 (2026-12-14, 브랜치 `design/snu-blue-clean`, 운영 고정)
 
 - 사용자 요청: phontron.com/publications처럼 깔끔하게, 서울대를 떠올리게 하는 파란색, 최대 가독성, 글꼴·크기도 그 사이트를 기준으로.
 - 글꼴은 시스템 sans + 한글 Pretendard, 본문 16px·행간 1.6(한글 1.7), 제목 32/24/20px, 폭 900px. 기본 파랑 `#1B3B86`은 snu.ac.kr CSS에서 가장 많이 쓰는 값이다(공식 UI 색 `#0F0F70`은 화면에서 검정에 가까워 쓰지 않음).
 - 정의는 `global.css`의 `:root[data-theme="b"]`와 파일 끝 theme B 절. 마크업 차이는 Tailwind `tb:` 변형으로만 넣는다.
-- 배포하려면 main에 병합한 뒤 저장소 변수 `SITE_THEME=b`를 설정한다. 사용자의 배포 승인이 먼저다. `og-homepage.png`는 아직 이전 디자인이다.
+- 사용자가 12/14 배포를 승인해 main에 병합하고 저장소 변수 `SITE_THEME=b`로 고정했다. 그동안 주간 교대는 멈춘다. 변수를 지우고 Deploy 워크플로를 다시 돌리면 E·F 교대로 돌아간다. `og-homepage.png`는 아직 이전 디자인이다.
 
 ### 남은 일
 
-1. 12/14 00:30 KST 이후 운영 HTML이 `data-theme="e"`인지 확인한다. 아니면 Actions 실행 기록과 `SITE_THEME` 변수부터 본다.
+1. 운영 HTML은 `data-theme="b"`여야 한다. 아니면 Actions 실행 기록과 `SITE_THEME` 변수부터 본다.
 2. 이규형 선생님 사진: 사용자 지시로 보류. 받으면 `public/assets/members/kyu-hyung-lee.jpg`로 넣고 `src/content/members/kyu-hyung-lee.json`의 사진 필드를 채운다(`suin-cho` 참고).
 3. PI 확인 대기 문구: KHBM 상의 정식 이름(현재 "포스터상"), Nature Communications 출판 전 공개 범위, AAAI 소식의 "주도" 표현, 이은지 선생님 동문 표기.
 4. 디자인을 더 넣으려면 `THEMES` 배열, CSS 변수 블록, 컴포넌트 분기를 함께 추가하고 `scripts/test_theme_rotation.mjs`의 색 목록을 갱신한다.
