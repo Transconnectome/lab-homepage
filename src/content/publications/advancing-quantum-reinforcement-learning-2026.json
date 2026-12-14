@@ -1,0 +1,25 @@
+{
+  "title": "Advancing Quantum Reinforcement Learning with Differentiable Quantum Architecture Search and Adaptive Non-local Observables",
+  "authors": [
+    "Junghoon Park",
+    "Kyumin Lee",
+    "Anna Jung",
+    "Samuel Yen-Chi Chen",
+    "Huan-Hsin Tseng",
+    "Shinjae Yoo",
+    "Jiook Cha"
+  ],
+  "venue": "arXiv",
+  "year": 2026,
+  "doi": "10.48550/arxiv.2611.19182",
+  "url": "https://doi.org/10.48550/arxiv.2611.19182",
+  "tags": [
+    "Quantum ML"
+  ],
+  "featured": false,
+  "labMembers": [
+    "Junghoon Park",
+    "Jiook Cha"
+  ],
+  "kind": "preprint"
+}

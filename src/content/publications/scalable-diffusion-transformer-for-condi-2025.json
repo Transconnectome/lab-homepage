@@ -1,0 +1,24 @@
+{
+  "title": "Scalable Diffusion Transformer for Conditional 4D fMRI Synthesis",
+  "authors": [
+    "Jungwoo Seo",
+    "David Keetae Park",
+    "Shinjae Yoo",
+    "Jiook Cha"
+  ],
+  "venue": "arXiv",
+  "year": 2025,
+  "doi": "10.48550/arxiv.2511.22870",
+  "url": "https://doi.org/10.48550/arxiv.2511.22870",
+  "tags": [
+    "AI & Foundation Models",
+    "Neuroscience"
+  ],
+  "featured": false,
+  "labMembers": [
+    "Jungwoo Seo",
+    "David Keetae Park",
+    "Jiook Cha"
+  ],
+  "kind": "preprint"
+}
