@@ -1,0 +1,26 @@
+{
+  "title": "A foundation model of visual brain activity across modalities and species",
+  "authors": [
+    "Dongyang Li",
+    "Fan Ye",
+    "Liyuan Wang",
+    "Xiaoxuan Jia"
+  ],
+  "publishedDate": "2026-12-15",
+  "source": "arXiv (2026-12)",
+  "topic": "Brain Foundation Models (fMRI)",
+  "url": "https://arxiv.org/abs/2612.24909v1",
+  "summaryPoints": [
+    "Most brain foundation models are specific to a single recording modality or species.",
+    "Here we introduce NeuroPlato, a model that maps between visual stimuli and neural recordings by aligning them in a shared representation space.",
+    "Our training and evaluation corpus comprises 4.4 million human and macaque trials."
+  ],
+  "significance": "Automatically extracted from the abstract (no LLM analysis available).",
+  "labRelevance": "Matched by keyword to the lab's research areas.",
+  "modality": [
+    "fMRI"
+  ],
+  "badge": "Emerging Paper",
+  "generatedBy": "extractive-fallback",
+  "labRelevanceScore": null
+}

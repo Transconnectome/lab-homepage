@@ -1,0 +1,26 @@
+{
+  "title": "From Passive Observation to Natural Conversation with a Multimodal fMRI Foundation Model",
+  "authors": [
+    "Ricardo Santana",
+    "Ekaterina Torubarova",
+    "Julia Udden",
+    "Andre Pereira"
+  ],
+  "publishedDate": "2026-12-17",
+  "source": "arXiv (2026-12)",
+  "topic": "Brain Foundation Models (fMRI)",
+  "url": "https://arxiv.org/abs/2612.29697v1",
+  "summaryPoints": [
+    "In live conversation, people alternate between listening and speaking, and what they say influences what they hear next.",
+    "Whole-brain fMRI foundation models, however, are pretrained and evaluated almost exclusively on passive perception.",
+    "We test whether such a model transfers to live dialogue by adapting TRIBE v2 to a dataset of unscripted participant-confederate conversations, with separate audio streams for the two speakers."
+  ],
+  "significance": "Automatically extracted from the abstract (no LLM analysis available).",
+  "labRelevance": "Matched by keyword to the lab's research areas.",
+  "modality": [
+    "fMRI"
+  ],
+  "badge": "Emerging Paper",
+  "generatedBy": "extractive-fallback",
+  "labRelevanceScore": null
+}

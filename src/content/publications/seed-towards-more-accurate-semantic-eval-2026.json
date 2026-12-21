@@ -1,0 +1,22 @@
+{
+  "title": "SEED: Towards More Accurate Semantic Evaluation for Visual Brain Decoding",
+  "authors": [
+    "Juhyeon Park",
+    "P. Kim",
+    "Jiook Cha",
+    "Shinjae Yoo",
+    "Taesup Moon"
+  ],
+  "venue": "International Conference on Learning Representations",
+  "year": 2026,
+  "doi": "10.48550/arxiv.2503.06437",
+  "url": "https://doi.org/10.48550/arxiv.2503.06437",
+  "tags": [
+    "Neuroscience"
+  ],
+  "featured": false,
+  "labMembers": [
+    "Jiook Cha"
+  ],
+  "kind": "conference"
+}
