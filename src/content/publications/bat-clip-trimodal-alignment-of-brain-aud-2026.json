@@ -1,10 +1,10 @@
 {
-  "title": "Bat-Clip: Trimodal Alignment Of Brain, Audio and Text",
+  "title": "BAT-CLIP: Trimodal Alignment of Brain, Audio and Text",
   "authors": [
     "Suhyun Kim",
     "Jinmo Han",
     "Dong Yeop Han",
-    "A Lee",
+    "Ahhyun Lee",
     "Jewoon Lee",
     "Yonghyeon Gwon",
     "Zach Paris",
@@ -14,7 +14,7 @@
     "Seong Jae Hwang",
     "Jiook Cha"
   ],
-  "venue": "Machine learning for signal processing ...",
+  "venue": "IEEE International Workshop on Machine Learning for Signal Processing (MLSP)",
   "year": 2026,
   "doi": "10.1109/mlsp68619.2026.11772569",
   "url": "https://doi.org/10.1109/mlsp68619.2026.11772569",
@@ -24,7 +24,8 @@
   "featured": false,
   "labMembers": [
     "Dong Yeop Han",
+    "Ahhyun Lee",
     "Jiook Cha"
   ],
-  "kind": "conference"
+  "kind": "workshop"
 }

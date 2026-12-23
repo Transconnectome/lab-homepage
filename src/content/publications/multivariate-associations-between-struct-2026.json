@@ -1,5 +1,5 @@
 {
-  "title": "Multivariate Associations Between Structural Brain Networks, Genetics, Environments, and Cognitive-Psychopathological Traits in Children",
+  "title": "Multivariate associations between structural brain networks, genetics, environments, and cognitive-psychopathological traits in children",
   "authors": [
     "Jungwoo Seo",
     "Eunji Lee",
@@ -8,10 +8,10 @@
     "Yoonjung Yoonie Joo",
     "Jiook Cha"
   ],
-  "venue": "medRxiv preprint",
-  "year": 2023,
-  "doi": "10.1101/2023.07.24.23293075",
-  "url": "https://doi.org/10.1101/2023.07.24.23293075",
+  "venue": "Imaging Neuroscience",
+  "year": 2026,
+  "doi": "10.1162/imag.a.1459",
+  "url": "https://doi.org/10.1162/imag.a.1459",
   "tags": [
     "Psychiatry/Clinical Psychology"
   ],
@@ -24,5 +24,5 @@
     "Yoonjung Yoonie Joo",
     "Jiook Cha"
   ],
-  "kind": "preprint"
+  "kind": "journal"
 }

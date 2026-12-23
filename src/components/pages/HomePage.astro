@@ -14,14 +14,23 @@ const t = useTranslations(lang);
 const research = (await getCollection('research'))
   .filter((item) => item.data.lang === lang)
   .sort((a, b) => a.data.order - b.data.order);
-const news = (await getCollection('news'))
+const allNews = (await getCollection('news'))
   .filter((item) => item.data.lang === lang)
-  .sort((a, b) => b.data.date.localeCompare(a.data.date)).slice(0, 3);
-// Select three published papers from the latest recorded years. Month metadata
-// is incomplete, so this is a selection rather than an exact publication timeline.
+  .sort((a, b) => b.data.date.localeCompare(a.data.date));
+const news = allNews.slice(0, 3);
+// Within a year, prefer published work covered in recent news. News dates
+// indicate editorial coverage, not necessarily the publication date.
+const coverage = new Map<string, string>();
+for (const { data: { link, date } } of allNews) {
+  const doi = link?.match(/^https:\/\/doi\.org\/(.+)$/i)?.[1].toLowerCase();
+  if (doi && !coverage.has(doi)) coverage.set(doi, date);
+}
+const newsDate = (doi?: string | null) => coverage.get(doi?.toLowerCase() ?? '') ?? '';
 const publications = (await getCollection('publications'))
   .filter((item) => item.data.kind !== 'preprint')
-  .sort((a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title))
+  .sort((a, b) => b.data.year - a.data.year
+    || newsDate(b.data.doi).localeCompare(newsDate(a.data.doi))
+    || a.data.title.localeCompare(b.data.title))
   .slice(0, 3);
 const members = (await getCollection('members'))
   .filter((item) => item.data.category !== 'alumni' && item.data.avatar)
