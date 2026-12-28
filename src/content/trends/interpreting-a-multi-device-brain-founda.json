@@ -1,0 +1,25 @@
+{
+  "title": "Interpreting a multi-device brain foundation model with the Jacobian lens",
+  "authors": [
+    "Sabrina Henry",
+    "Matthew J. Brookes",
+    "Jonathan Leach"
+  ],
+  "publishedDate": "2026-12-23",
+  "source": "arXiv (2026-12)",
+  "topic": "Brain Foundation Models (fMRI)",
+  "url": "https://arxiv.org/abs/2612.39959v1",
+  "summaryPoints": [
+    "Brain activity can be measured with a range of recording devices, e.g.~electroencephalography (EEG), magnetoencephalography (MEG), intracranial EEG (iEEG), functional MRI (fMRI), and functional near-infrared spectroscopy (fNIRS).",
+    "Although these can provide complementary views of the same underlying neural processes, analysis methods have largely been developed for each device in isolation.",
+    "Recent foundation models trained on recordings from several devices offer a unified alternative, yet it remains unclear whether they learn representations common to these devices or encode each one separately."
+  ],
+  "significance": "Automatically extracted from the abstract (no LLM analysis available).",
+  "labRelevance": "Matched by keyword to the lab's research areas.",
+  "modality": [
+    "fMRI"
+  ],
+  "badge": "Emerging Paper",
+  "generatedBy": "extractive-fallback",
+  "labRelevanceScore": null
+}

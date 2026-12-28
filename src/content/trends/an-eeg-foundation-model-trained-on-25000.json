@@ -1,0 +1,26 @@
+{
+  "title": "An EEG foundation model trained on 250,000 hours of clinical recordings from a single epilepsy center",
+  "authors": [
+    "Maximilian Kalcher",
+    "Mario Tachikawa",
+    "Murezi Capaul",
+    "Kristina Koenig"
+  ],
+  "publishedDate": "2026-12-23",
+  "source": "arXiv (2026-12)",
+  "topic": "Brain Foundation Models (EEG)",
+  "url": "https://arxiv.org/abs/2612.38557v1",
+  "summaryPoints": [
+    "Electroencephalography (EEG) is central to diagnosing epilepsy and other neurological diseases, yet laborious to read and only moderately reproducible between experts.",
+    "Foundation models could ease this burden by learning one representation reusable across many clinical tasks.",
+    "Existing models, however, are limited in pretraining scale, rely on EEG-specific architectures and are often evaluated on data seen in pretraining."
+  ],
+  "significance": "Automatically extracted from the abstract (no LLM analysis available).",
+  "labRelevance": "Matched by keyword to the lab's research areas.",
+  "modality": [
+    "EEG"
+  ],
+  "badge": "Emerging Paper",
+  "generatedBy": "extractive-fallback",
+  "labRelevanceScore": null
+}

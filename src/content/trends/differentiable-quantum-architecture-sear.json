@@ -1,0 +1,26 @@
+{
+  "title": "Differentiable Quantum Architecture Search with Quantum Transfer Learning for Brain Foundation Model",
+  "authors": [
+    "Junghoon Justin Park",
+    "Taeyang Lee",
+    "Kyumin Lee",
+    "Anna Jung"
+  ],
+  "publishedDate": "2026-12-07",
+  "source": "arXiv (2026-12)",
+  "topic": "Brain Foundation Models (fMRI)",
+  "url": "https://arxiv.org/abs/2612.10250v1",
+  "summaryPoints": [
+    "Brain foundation models are bottlenecked in clinical deployment by data scarcity and the parameter overhead of classical classification heads.",
+    "Quantum transfer learning is a candidate solution, but the manual, heuristic design of task-specific Variational Quantum Circuits (VQCs) remains a barrier, associated with barren plateaus and unclear hardware compatibility.",
+    "We address this by extending the Q-DIVER framework, combining quantum transfer learning with Differentiable Quantum Architecture Search (DiffQAS) to jointly search circuit topology and training hyperparameters during end-to-end fine-tuning of large-scale EEG foundation models in noiseless simulation."
+  ],
+  "significance": "Automatically extracted from the abstract (no LLM analysis available).",
+  "labRelevance": "Matched by keyword to the lab's research areas.",
+  "modality": [
+    "fMRI"
+  ],
+  "badge": "Emerging Paper",
+  "generatedBy": "extractive-fallback",
+  "labRelevanceScore": null
+}

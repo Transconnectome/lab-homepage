@@ -1,0 +1,26 @@
+{
+  "title": "Evaluating Neural Data Tokenizers: A Framework for Assessing Learned Representations of Spiking Activity",
+  "authors": [
+    "Federico D'Agostino",
+    "Alex Gilbert",
+    "Susanne Keller",
+    "Jaivardhan Kapoor"
+  ],
+  "publishedDate": "2026-11-28",
+  "source": "arXiv (2026-11)",
+  "topic": "Brain Foundation Models (fMRI)",
+  "url": "https://arxiv.org/abs/2611.38540v1",
+  "summaryPoints": [
+    "Foundation models of brain activity aim to learn representations from large-scale neural recordings that generalize across sessions, subjects, species, and downstream tasks.",
+    "Transformer-based models have emerged as a promising architecture for this goal and all begin with the same first step - tokenization: transforming sparse neuronal data into vector representations that downstream networks can consume.",
+    "In other areas of machine learning, tokenization is its own design problem, distinct from the downstream foundation model."
+  ],
+  "significance": "Automatically extracted from the abstract (no LLM analysis available).",
+  "labRelevance": "Matched by keyword to the lab's research areas.",
+  "modality": [
+    "fMRI"
+  ],
+  "badge": "Emerging Paper",
+  "generatedBy": "extractive-fallback",
+  "labRelevanceScore": null
+}

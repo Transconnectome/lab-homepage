@@ -1,0 +1,26 @@
+{
+  "title": "BioSerenity-H1: Pretraining EEG Foundation Models with Entropy-Based Deep Clustering",
+  "authors": [
+    "Antoine Honoré",
+    "Mohamed Rahmouni",
+    "Samuel Graepler",
+    "Ruggero G. Bettinardi"
+  ],
+  "publishedDate": "2026-12-22",
+  "source": "arXiv (2026-12)",
+  "topic": "Brain Foundation Models (EEG)",
+  "url": "https://arxiv.org/abs/2612.37439v1",
+  "summaryPoints": [
+    "Foundation models pretrained without labels on large EEG corpora promise representations that transfer to clinical tasks, where labeled recordings are scarce.",
+    "Most of them are pretrained by masked reconstruction, which gives no explicit control over the structure of their embedding space.",
+    "We introduce BioSerenity-H1, a family of EEG foundation models that adds an entropy-based clustering regularizer of the embeddings to masked reconstruction."
+  ],
+  "significance": "Automatically extracted from the abstract (no LLM analysis available).",
+  "labRelevance": "Matched by keyword to the lab's research areas.",
+  "modality": [
+    "EEG"
+  ],
+  "badge": "Emerging Paper",
+  "generatedBy": "extractive-fallback",
+  "labRelevanceScore": null
+}
